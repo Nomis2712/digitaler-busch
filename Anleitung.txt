@@ -1,0 +1,73 @@
+DIGITALER BUSCH – VERSION 3.1
+=============================
+Neu: Projekte (aktives Projekt oben wählen), Vollzähligkeit abhaken,
+Inventur (unter „Bestand“), Projekt umbenennen/abschließen,
+neuer Name „Digitaler Busch“, Pixel-Busch-Symbol und Suche auf
+„Entnahme“ und „Draußen“ (findet auch Nummern wie „Nr. 25“ und Projekte).
+
+SCHON EINE FRÜHERE VERSION INSTALLIERT?
+Auf GitHub in deinem bisherigen Projekt (z. B. „lager“) auf „Add file“ >
+„Upload files“ tippen und die 6 App-Dateien erneut hochladen (gleiche Namen
+ersetzen die alten), dann „Commit changes“. Die App zweimal mit Internet
+öffnen – fertig. Deine Daten bleiben erhalten.
+Neuer Name und neues Symbol auf dem Home-Bildschirm: App-Symbol löschen und
+die Seite erneut „Zum Home-Bildschirm“ hinzufügen. ACHTUNG iPhone/iPad:
+Vorher unter „Abgleich“ > „Daten senden“ eine Sicherung machen und danach
+mit „Daten übernehmen“ wieder einspielen – beim Löschen des Symbols löscht
+iOS auch die Daten der App.
+
+
+ERSTE EINRICHTUNG (einmalig, ca. 10 Minuten)
+==================================================
+
+Du brauchst: die 6 App-Dateien aus diesem Ordner und ein kostenloses GitHub-Konto.
+(Am einfachsten am Computer, am iPad geht es aber auch.)
+
+1. KONTO ANLEGEN
+   github.com öffnen und auf „Sign up“ tippen.
+
+2. NEUES PROJEKT („Repository“)
+   Oben rechts „+“ > „New repository“.
+   Name: digitaler-busch  –  „Public“ auswählen  –  „Create repository“.
+
+3. DATEIEN HOCHLADEN
+   Auf der neuen Seite „uploading an existing file“ antippen
+   (oder „Add file“ > „Upload files“).
+   Diese 6 Dateien auswählen:
+     index.html, sw.js, manifest.json,
+     icon-192.png, icon-512.png, apple-touch-icon.png
+   Unten auf „Commit changes“ tippen.
+
+4. ALS WEBSEITE FREISCHALTEN
+   „Settings“ > links „Pages“ > bei „Branch“ „main“ und „/ (root)“ wählen > „Save“.
+   Nach 1–2 Minuten steht oben die Adresse, z. B.:
+     https://DEINNAME.github.io/digitaler-busch/
+
+5. AUF JEDEM GERÄT INSTALLIEREN
+   iPad/iPhone: Adresse in Safari öffnen > Teilen-Symbol > „Zum Home-Bildschirm“ > „Hinzufügen“.
+   Android:     Adresse in Chrome öffnen > Menü ⋮ > „App installieren“
+                (oder „Zum Startbildschirm hinzufügen“).
+
+6. EINMAL MIT INTERNET ÖFFNEN
+   Die App vom Home-Bildschirm starten, solange Internet da ist.
+   Unter „Abgleich“ steht dann „Offline: bereit“. Ab jetzt läuft sie ohne Internet.
+
+
+WICHTIG
+-------
+- iPhone/iPad: Immer die App vom Home-Bildschirm benutzen, nicht den Safari-Tab.
+  Beide speichern getrennt voneinander.
+- Deine Daten liegen nur auf dem Gerät, nicht bei GitHub. Bei GitHub liegt nur das
+  Programm selbst (öffentlich sichtbar, aber ohne deine Daten).
+- Sicherung: Ab und zu unter „Abgleich“ auf „Daten senden“ tippen und dir die Datei
+  selbst schicken (z. B. in „Dateien“ oder per E-Mail).
+- QR-Scanner: Er lädt beim ersten Öffnen mit Internet einmal ein kleines Zusatzmodul
+  und funktioniert danach offline. Kamerazugriff erlauben, wenn gefragt.
+- Mehrere Geräte: Unter „Abgleich“ „Daten senden“ (z. B. per AirDrop) und auf dem
+  anderen Gerät „Daten übernehmen“. Danach in die andere Richtung. Es geht nichts verloren.
+
+UPDATE EINSPIELEN (falls du eine neue Version bekommst)
+-------------------------------------------------------
+Auf GitHub die geänderten Dateien erneut hochladen (gleicher Name ersetzt die alte).
+Die App aktualisiert sich, nachdem du sie zweimal mit Internet geöffnet hast.
+Deine Daten bleiben dabei erhalten.

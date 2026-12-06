@@ -1,0 +1,17 @@
+{
+  "name": "Digitaler Busch",
+  "short_name": "Digitaler Busch",
+  "description": "Offline-Lagerliste: Entnahmen, Projekte, Abhaken und Inventur",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e4ddc6",
+  "theme_color": "#3f4a1e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
