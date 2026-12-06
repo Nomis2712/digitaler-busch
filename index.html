@@ -109,6 +109,7 @@ svg.rack{width:min(260px,70%);height:auto}
 <section id="v-take" class="view">
   <div id="installTip"></div>
   <button class="pbar" id="pbar" data-a="projsheet"></button>
+  <div id="packPanel"></div>
   <div class="mode" role="group" aria-label="Modus"><button data-a="mode" data-id="quick" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>SCHNELL</button><button data-a="mode" data-id="note" aria-pressed="false">MIT NOTIZ</button></div>
   <p class="hint" id="hint"></p>
   <div class="srch"><input id="q" type="search" placeholder="Suchen: Gegenstand oder Nr." autocomplete="off" enterkeyhint="search" aria-label="Gegenstand suchen"></div>
@@ -221,7 +222,7 @@ svg.rack{width:min(260px,70%);height:auto}
 <style>
 .ov{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,24,8,.6)}
 .ov.dlg{z-index:70;align-items:center;padding:16px}
-.sheet{position:relative;width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow:auto;-webkit-overflow-scrolling:touch;padding:18px 16px calc(22px + env(safe-area-inset-bottom));border-top:6px solid #3f4a1e;border-radius:10px 10px 0 0;background:var(--s1);animation:up .2s ease-out}
+.sheet{position:relative;width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 16px calc(22px + env(safe-area-inset-bottom));border-top:6px solid #3f4a1e;border-radius:10px 10px 0 0;background:var(--s1);animation:up .2s ease-out}
 .sheet.small{max-width:420px;border-radius:6px;padding-bottom:20px}
 @keyframes up{from{transform:translateY(30px);opacity:.4}}
 @media(min-width:700px){.ov{align-items:center;padding:20px}.sheet{border-radius:6px}}
@@ -285,7 +286,7 @@ body.has-sel .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
 <div id="toast" class="toast" role="status" hidden></div>
 
 <style>
-.scan{position:fixed;inset:0;z-index:60;background:#000;color:#fff}
+.scan{position:fixed;inset:0;z-index:68;background:#000;color:#fff}
 .scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .frame{position:absolute;left:50%;top:46%;width:min(68vw,320px);aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:10px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45);outline:4px solid #f2c230;outline-offset:-2px}
 .scantop{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;background:linear-gradient(rgba(0,0,0,.6),transparent)}
@@ -361,8 +362,23 @@ body.has-sel .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
 .cfoot .big{display:flex;max-width:560px;margin:0 auto}
 .check .ov{z-index:5}
 .check .sec{text-transform:uppercase}
-.ov.dlg .btn{white-space:normal;line-height:1.15;padding:8px 12px;text-align:center}
+.ov.dlg .btn,.sheet .acts .btn{white-space:normal;line-height:1.15;padding:8px 12px;text-align:center}
 .mlist{max-height:40vh;overflow:auto;margin-bottom:8px}
+.pkrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 0;border-bottom:2px dashed var(--line)}
+.pkrow span:first-child{flex:1 1 150px}.pkrow b{display:block;font-size:18px;line-height:1.15;text-transform:uppercase}.pkrow small{display:block;font-size:14px;font-weight:600;color:var(--mut)}
+.packp{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;margin:-4px 0 12px;padding:8px 14px;border:0;border-radius:3px;background:#3f4a1e;color:#efe8cc;text-align:left;box-shadow:inset 0 -4px 0 #f2c230}
+.packp>span:first-child{flex:1;min-width:0}.packp small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#d6cc98}
+.packp b{display:block;font:400 21px/1.15 var(--st);letter-spacing:.04em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.packp .pp{flex:none;text-align:right}.packp .pp b{font-size:26px;color:#f2c230}
+.crow.part{box-shadow:inset 0 0 0 2px var(--yel)}
+.crow.ccnt{flex-wrap:wrap}.crow.ccnt .li{flex:1 1 120px}
+button.cbox{padding:0;cursor:pointer}
+.warn{color:var(--bad);font-weight:700}
+.tile.none{opacity:.5}
+.stockr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.stockr small{font-size:14px;font-weight:600;color:var(--mut)}
+.stockr input{width:76px;height:44px;border:0;border-left:2px solid var(--olt);border-right:2px solid var(--olt);background:var(--fld);color:var(--ink);text-align:center;font:400 22px/1 var(--st)}
+.crow.xrow{min-height:52px;background:transparent;box-shadow:inset 0 0 0 2px var(--line);border:0}
+.check .top .hbtn{margin-left:auto}
 .mlist div{padding:9px 12px;margin-bottom:4px;border-radius:3px;background:#f3dcd4;color:#5c160d;font-weight:700;text-transform:uppercase}
 </style>
 <div id="check" class="check" hidden></div>
@@ -445,7 +461,7 @@ const clean1 = s => String(s || '').trim().replace(/\s+/g, ' ');
 const sum = (a, f) => a.reduce((n, x) => n + f(x), 0);
 const DAY = 864e5;
 const JSQR = ['https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js', 'https://unpkg.com/jsqr@1.4.0/dist/jsQR.js'];
-const VERSION = '3.1';
+const VERSION = '3.4';
 const PREVIEW = /*__PREVIEW__*/false;
 
 const ico = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
@@ -460,7 +476,7 @@ const I = {
 };
 
 /* ---------- Zustand ---------- */
-const S = { items: new Map(), loans: new Map(), projects: new Map(), meta: {} };
+const S = { items: new Map(), loans: new Map(), projects: new Map(), packs: new Map(), meta: {} };
 const sel = new Map();            // Modus „Mit Notiz“: Schlüssel -> { item, unit, qty }
 let view = 'take', cat = '__all', q = '', qOut = '', qItems = '', histOpen = false, ed = null, lastGroups = new Map(), outProj = '__all', chk = null;
 const mode = () => (S.meta.mode === 'note' ? 'note' : 'quick');
@@ -503,6 +519,8 @@ function saveProject(p) { p.u = now(); S.projects.set(p.id, p); persistOnce(); D
 
 /* ---------- Abgeleitete Daten ---------- */
 const isUnits = it => !!it && it.type === 'stueck';
+const hasStock = it => !!it && !isUnits(it) && typeof it.stock === 'number' && it.stock >= 0;
+const availOf = (it, oq) => (hasStock(it) ? Math.max(0, it.stock - ((oq || outQty()).get(it.id) || 0)) : Infinity);
 const liveUnits = it => (it && it.units) || [];
 const activeItems = () => [...S.items.values()].filter(i => !i.del).sort((a, b) => a.name.localeCompare(b.name, 'de', { sensitivity: 'base', numeric: true }));
 const openLoans = () => [...S.loans.values()].filter(l => !l.del && !l.ret);
@@ -567,7 +585,7 @@ function rackSVG(full) {
 let sheetOnClose = null, toastT = 0;
 const hideToast = () => { clearTimeout(toastT); $('#toast').hidden = true; };
 function openSheet(html, onClose) { hideToast(); $('#sheet').innerHTML = `<button class="sx" data-a="close" aria-label="Schließen">${I.x}</button>${html}`; $('#ov').hidden = false; $('#sheet').scrollTop = 0; document.body.classList.add('modal'); sheetOnClose = onClose || null; }
-function closeSheet() { if ($('#ov').hidden) return; $('#ov').hidden = true; $('#sheet').innerHTML = ''; document.body.classList.remove('modal'); const f = sheetOnClose; sheetOnClose = null; ed = null; if (f) f(); }
+function closeSheet() { if ($('#ov').hidden) return; $('#ov').hidden = true; $('#sheet').innerHTML = ''; document.body.classList.remove('modal'); const f = sheetOnClose; sheetOnClose = null; ed = null; pe = null; if (f) f(); }
 function ask({ title, text = '', ok = 'OK', danger = false, typed = '', alt = '' }) {
   return new Promise(res => {
     const box = $('#dlgBox');
@@ -589,10 +607,12 @@ function toast(msg, actLabel, act) {
 const buzz = () => { try { navigator.vibrate && navigator.vibrate(15); } catch (e) {} };
 
 /* ---------- Entnehmen ---------- */
-function quickAdd(it, silent) {
-  const l = { id: uid(), item: it.id, name: it.name, qty: 1, note: '', proj: curProjId(), t: now(), ret: 0, del: false };
+function quickAdd(it, silent, proj) {
+  if (availOf(it) < 1) { if (!silent) toast(`${it.name}: nichts mehr im Lager (alle ${it.stock} draußen)`); return false; }
+  const l = { id: uid(), item: it.id, name: it.name, qty: 1, note: '', proj: proj == null ? curProjId() : proj, t: now(), ret: 0, del: false };
   saveLoans([l]); renderAll(); buzz();
   if (!silent) toast(`+1  ${it.name.toUpperCase()}${projTag()}`, 'Rückgängig', () => { l.del = true; saveLoans([l]); renderAll(); });
+  return true;
 }
 function minusOne(it) {
   const l = openLoans().filter(x => x.item === it.id && !x.unit).sort((a, b) => b.t - a.t)[0];
@@ -600,9 +620,9 @@ function minusOne(it) {
   if (l.qty > 1) l.qty--; else l.del = true;
   saveLoans([l]); renderAll(); toast(`−1  ${it.name.toUpperCase()}`);
 }
-function takeUnit(it, u, silent) {
+function takeUnit(it, u, silent, proj) {
   if (outUnits().has(u.id)) { if (!silent) toast(`${it.name} ${u.label} ist schon draußen`); return false; }
-  const l = { id: uid(), item: it.id, name: it.name, unit: u.id, unitLabel: u.label, qty: 1, note: '', proj: curProjId(), t: now(), ret: 0, del: false };
+  const l = { id: uid(), item: it.id, name: it.name, unit: u.id, unitLabel: u.label, qty: 1, note: '', proj: proj == null ? curProjId() : proj, t: now(), ret: 0, del: false };
   saveLoans([l]); renderAll(); buzz();
   if (!silent) toast(`${it.name} ${u.label}`.toUpperCase() + (projTag() || '  RAUS'), 'Rückgängig', () => { l.del = true; saveLoans([l]); renderAll(); });
   return true;
@@ -611,7 +631,9 @@ function selToggle(key, entry) { if (sel.has(key)) sel.delete(key); else sel.set
 function tapTile(id) {
   const it = S.items.get(id); if (!it || it.del) return;
   if (isUnits(it)) return openPicker(it);
-  if (mode() === 'quick') quickAdd(it); else selToggle(it.id, { item: it.id, unit: null, qty: 1 });
+  if (mode() === 'quick') quickAdd(it);
+  else if (!sel.has(it.id) && availOf(it) < 1) toast(`${it.name}: nichts mehr im Lager`);
+  else selToggle(it.id, { item: it.id, unit: null, qty: 1 });
 }
 function openPicker(it) {
   const uo = outUnits(), us = liveUnits(it), free = us.filter(u => !uo.has(u.id)).length, quick = mode() === 'quick';
@@ -631,15 +653,18 @@ function tile(it, oq, uo) {
   const units = isUnits(it), us = units ? liveUnits(it) : [], quick = mode() === 'quick';
   const outN = units ? us.filter(u => uo.has(u.id)).length : (oq.get(it.id) || 0);
   const selN = quick ? 0 : (units ? us.filter(u => sel.has('u:' + u.id)).length : (sel.has(it.id) ? 1 : 0));
-  const sub = units ? `${us.length - outN} / ${us.length} da ›` : (quick ? 'Menge · +1' : 'Menge');
+  const stk = hasStock(it), av = stk ? Math.max(0, it.stock - outN) : 0;
+  const sub = units ? `${us.length - outN} / ${us.length} da ›` : stk ? (av ? `${av} / ${it.stock} da${quick ? ' · +1' : ''}` : 'Alle draußen') : (quick ? 'Menge · +1' : 'Menge');
   const aria = units ? `${it.name}, ${us.length - outN} von ${us.length} im Lager. Antippen: Stück wählen` : `${it.name}${outN ? ', ' + outN + ' draußen' : ''}. ${quick ? 'Antippen: 1 Stück entnehmen' : 'Antippen: auswählen'}`;
-  return `<div class="tw"><button class="tile${selN ? ' sel' : ''}${quick && outN && !units ? ' hot' : ''}" data-a="tile" data-id="${esc(it.id)}" aria-label="${esc(aria)}"><span class="pw">${crate(it)}</span><span class="nm">${esc(it.name)}</span><span class="tsub${units ? ' u' : ''}">${esc(sub)}</span></button>${outN ? `<span class="cnt" aria-hidden="true">${outN}</span>` : ''}${selN ? `<span class="chk">${I.check}</span>` : ''}${quick && !units && outN ? `<button class="minus" data-a="minus" data-id="${esc(it.id)}" aria-label="${esc('Eins weniger: ' + it.name)}">−</button>` : ''}</div>`;
+  return `<div class="tw"><button class="tile${selN ? ' sel' : ''}${quick && outN && !units ? ' hot' : ''}${stk && !av ? ' none' : ''}" data-a="tile" data-id="${esc(it.id)}" aria-label="${esc(aria)}"><span class="pw">${crate(it)}</span><span class="nm">${esc(it.name)}</span><span class="tsub${units ? ' u' : ''}">${esc(sub)}</span></button>${outN ? `<span class="cnt" aria-hidden="true">${outN}</span>` : ''}${selN ? `<span class="chk">${I.check}</span>` : ''}${quick && !units && outN ? `<button class="minus" data-a="minus" data-id="${esc(it.id)}" aria-label="${esc('Eins weniger: ' + it.name)}">−</button>` : ''}</div>`;
 }
 const emptyItems = () => `<div class="empty">${rackSVG(false)}<h3>NOCH KEINE GEGENSTÄNDE</h3><p>Lege an, was im Lager liegt. Danach entnimmst du hier mit einem Tipp.</p><button class="btn pri" data-a="newitem">${I.plus} Ersten Gegenstand anlegen</button><button class="btn link" data-a="demo">Erst mal mit Beispielen ausprobieren</button></div>`;
 function renderTake() {
   const all = activeItems(), cs = cats(), oq = outQty(), uo = outUnits(), f = norm(q), noCat = all.some(i => !i.cat), quick = mode() === 'quick';
   $$('.mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === mode()));
   $('#hint').textContent = quick ? 'Menge: antippen = 1 Stück. Mit Nr.: antippen, dann Stück wählen.' : 'Gegenstände antippen, dann „Weiter“: Stückzahl und Notiz eintragen.';
+  const ps = packSession(), pst = ps ? packStatus(ps) : null;
+  $('#packPanel').innerHTML = ps ? `<button class="packp" data-a="packopen"><span><small>Packliste läuft · antippen</small><b>${esc(ps.pk.name)}</b></span><span class="pp"><b>${pst.rows.filter(x => x.done).length}/${pst.rows.length}</b><small>eingepackt</small></span></button>` : '';
   const cp = curProj(), pb = $('#pbar');
   pb.innerHTML = `<span><small>Aktives Projekt</small><b>${esc(cp ? cp.name : 'Kein Projekt')}</b></span><em>Wechseln ›</em>`;
   pb.setAttribute('aria-label', `Aktives Projekt: ${cp ? cp.name : 'kein Projekt'}. Antippen zum Wechseln`);
@@ -689,7 +714,7 @@ function doTake() {
   for (const e of sel.values()) {
     const it = S.items.get(e.item); if (!it || it.del) continue;
     if (e.unit) { const u = liveUnits(it).find(x => x.id === e.unit); if (!u || uo.has(u.id)) continue; ls.push({ id: uid(), item: it.id, name: it.name, unit: u.id, unitLabel: u.label, qty: 1, note, proj, t, ret: 0, del: false }); }
-    else ls.push({ id: uid(), item: it.id, name: it.name, qty: e.qty, note, proj, t, ret: 0, del: false });
+    else { const q = Math.min(e.qty, availOf(it)); if (q > 0) ls.push({ id: uid(), item: it.id, name: it.name, qty: q, note, proj, t, ret: 0, del: false }); }
   }
   if (!ls.length) { sel.clear(); closeSheet(); renderAll(); return; }
   saveLoans(ls); sel.clear(); closeSheet(); renderAll();
@@ -706,7 +731,7 @@ function renderOut() {
   $('#outChips').innerHTML = pchips.length > 1 ? pchips.map(([k, l, n]) => `<button class="chip${k === outProj ? ' on' : ''}" data-a="outproj" data-id="${esc(k)}">${esc(l)} · ${n}</button>`).join('') : '';
   $('#outChips').hidden = pchips.length < 2;
   const sp = outProj && outProj !== '__all' ? S.projects.get(outProj) : null;
-  $('#outTools').innerHTML = sp ? `${ol.length ? `<button class="btn pri big" data-a="check" data-id="${esc(sp.id)}">${I.check} Vollzähligkeit abhaken</button>` : ''}<div class="acts l"><button class="btn sm ghost" data-a="projren" data-id="${esc(sp.id)}">Umbenennen</button><button class="btn sm ghost danger" data-a="projclose" data-id="${esc(sp.id)}">Projekt abschließen</button></div>` : '';
+  $('#outTools').innerHTML = sp ? `${ol.length ? `<button class="btn pri big" data-a="check" data-id="${esc(sp.id)}">${I.check} Vollzähligkeit abhaken</button>` : ''}<div class="acts l"><button class="btn sm ghost" data-a="packfrom" data-id="${esc(sp.id)}">Als Packliste speichern</button><button class="btn sm ghost" data-a="projren" data-id="${esc(sp.id)}">Umbenennen</button><button class="btn sm ghost danger" data-a="projclose" data-id="${esc(sp.id)}">Projekt abschließen</button></div>` : '';
   for (const l of ol) {
     const k = [l.item, l.unit || '', norm(l.note), norm(l.who), l.proj || '', sod(l.t)].join('|');
     let g = groups.get(k); if (!g) groups.set(k, g = { k, ls: [], qty: 0, t: l.t, t2: l.t, l0: l });
@@ -758,9 +783,10 @@ function renderItems() {
   const groups = new Map();
   for (const i of list) { const k = i.cat || ''; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(i); }
   const ks = [...groups.keys()].sort((a, b) => a === '' ? 1 : b === '' ? -1 : a.localeCompare(b, 'de'));
-  $('#itemsHead').innerHTML = all.length ? `<span class="mut">${all.length} ${all.length === 1 ? 'Gegenstand' : 'Gegenstände'}${cs.length ? ` in ${cs.length} ${cs.length === 1 ? 'Kategorie' : 'Kategorien'}` : ''}</span><span class="acts l" style="margin:0"><button class="btn sm ghost" data-a="inventur">${I.check} Inventur</button><button class="btn sm ghost" data-a="labels">${I.qr} QR-Etiketten</button></span>` : '';
+  $('#itemsHead').innerHTML = all.length ? `<span class="mut">${all.length} ${all.length === 1 ? 'Gegenstand' : 'Gegenstände'}${cs.length ? ` in ${cs.length} ${cs.length === 1 ? 'Kategorie' : 'Kategorien'}` : ''}</span><span class="acts l" style="margin:0"><button class="btn sm ghost" data-a="packs">Packlisten</button><button class="btn sm ghost" data-a="inventur">${I.check} Inventur</button><button class="btn sm ghost" data-a="labels">${I.qr} QR-Etiketten</button></span>` : '';
   $('#itemsSearchW').hidden = all.length < 10;
-  $('#itemsList').innerHTML = !all.length ? emptyItems() : (ks.map(k => `<section class="igrp"><h3>${esc(k || 'Ohne Kategorie')} <span class="mut">${groups.get(k).length}</span></h3>${groups.get(k).map(i => `<button class="irow" data-a="edit" data-id="${esc(i.id)}"><span class="lt">${thumb(i)}</span><span class="in">${esc(i.name)}<small>${isUnits(i) ? `${liveUnits(i).length} Einzelstücke` : 'Menge'}${i.code ? ' · eigener QR-Code' : ''}</small></span>${I.chev}</button>`).join('')}</section>`).join('') || '<p class="empty-s">Nichts gefunden.</p>');
+  const noStk = all.filter(i => !isUnits(i) && !hasStock(i)).length;
+  $('#itemsList').innerHTML = !all.length ? emptyItems() : (noStk ? `<div class="tip"><p><b>Bestand fehlt bei ${noStk} ${noStk === 1 ? 'Gegenstand' : 'Gegenständen'}.</b> Antippen und eintragen, wie viele im Lager sind. Ohne Bestand gibt es keine Grenze beim Entnehmen.</p></div>` : '') + (ks.map(k => `<section class="igrp"><h3>${esc(k || 'Ohne Kategorie')} <span class="mut">${groups.get(k).length}</span></h3>${groups.get(k).map(i => `<button class="irow" data-a="edit" data-id="${esc(i.id)}"><span class="lt">${thumb(i)}</span><span class="in">${esc(i.name)}<small>${isUnits(i) ? `${liveUnits(i).length} Einzelstücke` : hasStock(i) ? `Menge · Bestand ${i.stock}` : 'Menge · <b class="warn">Bestand fehlt</b>'}${i.code ? ' · eigener QR-Code' : ''}</small></span>${I.chev}</button>`).join('')}</section>`).join('') || '<p class="empty-s">Nichts gefunden.</p>');
 }
 function openEdit(id) {
   const it = id ? S.items.get(id) : null, cs = cats();
@@ -780,7 +806,7 @@ function openEdit(id) {
     <div id="artBody"></div>
     <p class="err-t" id="edErr" hidden></p>
     <div class="acts">${it ? '<button class="btn ghost danger" data-a="delitem">Löschen</button>' : ''}<button class="btn pri" data-a="saveitem">Speichern</button></div>`);
-  ed = { id: it ? it.id : uid(), isNew: !it, photo: it ? it.photo || '' : '', code: it ? it.code || '' : '', type: isUnits(it) ? 'stueck' : 'menge', units: it ? liveUnits(it).map(u => ({ ...u })) : [], gp: 'Nr. ', gf: 1, gt: 10 };
+  ed = { id: it ? it.id : uid(), isNew: !it, photo: it ? it.photo || '' : '', code: it ? it.code || '' : '', stock: hasStock(it) ? String(it.stock) : '', type: isUnits(it) ? 'stueck' : 'menge', units: it ? liveUnits(it).map(u => ({ ...u })) : [], gp: 'Nr. ', gf: 1, gt: 10 };
   renderPh(); renderArt();
   $('#phIn').addEventListener('change', onPhoto);
 }
@@ -793,7 +819,7 @@ function renderPh() {
 function renderArt() {
   const el = $('#artBody'); if (!el || !ed) return;
   $$('.artb').forEach(b => b.setAttribute('aria-checked', b.dataset.id === ed.type));
-  if (ed.type === 'menge') { el.innerHTML = '<p class="note">Jedes Antippen auf der Kachel zählt 1 Stück als entnommen.</p><div class="qrbox" id="qrbox"></div>'; renderQrBox(); return; }
+  if (ed.type === 'menge') { const out = outQty().get(ed.id) || 0; el.innerHTML = `<label class="lbl" for="est">Bestand im Lager (gesamt)</label><div class="stockr"><span class="step"><button data-a="stk" data-d="-1" aria-label="Eins weniger">−</button><input id="est" inputmode="numeric" value="${esc(ed.stock)}" placeholder="0" aria-label="Bestand" autocomplete="off"><button data-a="stk" data-d="1" aria-label="Eins mehr">+</button></span><small>${out ? `davon gerade ${out} draußen` : 'Wie viele gibt es insgesamt?'}</small></div><p class="note">Jedes Antippen auf der Kachel entnimmt 1 Stück, bis keins mehr im Lager ist. Die Inventur vergleicht mit diesem Bestand.</p><div class="qrbox" id="qrbox"></div>`; renderQrBox(); return; }
   const uo = outUnits();
   el.innerHTML = `<div class="gen"><p class="lbl">Viele auf einmal anlegen</p><div class="genr"><input class="fld" id="gp" value="${esc(ed.gp)}" aria-label="Bezeichnung vorne" autocomplete="off"><span>von</span><input class="fld num" id="gf" inputmode="numeric" value="${esc(ed.gf)}" aria-label="Von"><span>bis</span><input class="fld num" id="gt" inputmode="numeric" value="${esc(ed.gt)}" aria-label="Bis"><button class="btn olive sm" data-a="gen">Anlegen</button></div><p class="mut sm" style="margin:8px 0 0">Danach kannst du jedes Stück umbenennen, z. B. in eine Seriennummer.</p></div>
     <div class="uhead"><h3 class="sec0">STÜCKE · ${ed.units.length}</h3>${!ed.isNew && ed.units.length ? '<button class="btn sm ghost" data-a="label1">QR-Etiketten</button>' : ''}</div>
@@ -853,8 +879,15 @@ function saveEdit() {
     if (units.some(u => !u.label)) return edErr('Jedes Stück braucht eine Bezeichnung.');
     const seen = new Set(); for (const u of units) { const k = norm(u.label); if (seen.has(k)) return edErr(`„${u.label}“ gibt es doppelt.`); seen.add(k); }
   } else if (old && isUnits(old) && liveUnits(old).some(u => outUnits().has(u.id))) return edErr('Es sind noch Stücke draußen. Erst zurückgeben, dann auf „Menge“ umstellen.');
+  let stock = null;
+  if (ed.type === 'menge') {
+    const v = String(ed.stock).trim(), n = parseInt(v, 10), out = outQty().get(ed.id) || 0;
+    if (!/^\d+$/.test(v)) return edErr('Bitte angeben, wie viele davon im Lager sind (Bestand).');
+    if (n < out) return edErr(`Gerade sind ${out} draußen. Der Bestand muss mindestens ${out} sein.`);
+    stock = n;
+  }
   if (ed.code) { const dup = findByCode(ed.code); if (dup && dup.it.id !== ed.id) return edErr(`Dieser Code gehört schon zu „${dup.it.name}“.`); }
-  saveItem({ ...(old || { c: now() }), id: ed.id, name, cat: c, photo: ed.photo || '', code: ed.type === 'menge' ? ed.code || '' : '', type: ed.type, units, del: false });
+  saveItem({ ...(old || { c: now() }), id: ed.id, name, cat: c, photo: ed.photo || '', code: ed.type === 'menge' ? ed.code || '' : '', type: ed.type, units, stock, del: false });
   closeSheet(); renderAll(); toast(old ? 'Gespeichert' : `„${name}“ angelegt`);
 }
 async function deleteItem() {
@@ -867,14 +900,99 @@ async function deleteItem() {
 }
 
 /* QR-Etiketten */
+let curLabels = [];
 function openLabels(ids) {
-  const items = ids ? ids.map(id => S.items.get(id)).filter(Boolean) : activeItems(), cs = cats();
+  const items = ids ? ids.map(id => S.items.get(id)).filter(Boolean) : activeItems(), cs = cats(), iosApp = navigator.standalone === true;
   const L = $('#labels');
-  L.innerHTML = `<div class="lbar"><button class="btn" data-a="lclose">Schließen</button>${!ids && cs.length ? `<select id="lcat" aria-label="Kategorie"><option value="__all">Alle Kategorien</option>${cs.map(c => `<option>${esc(c)}</option>`).join('')}</select>` : ''}<span style="flex:1"></span><button class="btn pri" data-a="lprint">Drucken</button></div><p class="lhint">Einzelstücke bekommen je ein eigenes Etikett. Falls „Drucken“ nicht reagiert: Screenshot machen und den ausdrucken.</p><div class="lgrid" id="lgrid"></div>`;
-  const lab = (code, name, sub, catv) => `<div class="lab">${QR.svg(code, 2)}<div><b>${esc(name)}</b>${sub ? `<em>${esc(sub)}</em>` : ''}${catv ? `<small>${esc(catv)}</small>` : ''}</div></div>`;
-  const draw = () => { const c = $('#lcat') ? $('#lcat').value : '__all'; $('#lgrid').innerHTML = items.filter(i => c === '__all' || i.cat === c).map(i => isUnits(i) ? liveUnits(i).map(u => lab('LAGER:' + u.id, i.name, u.label, i.cat)).join('') : lab('LAGER:' + i.id, i.name, '', i.cat)).join(''); };
+  L.innerHTML = `<div class="lbar"><button class="btn" data-a="lclose">Schließen</button>${!ids && cs.length ? `<select id="lcat" aria-label="Kategorie"><option value="__all">Alle Kategorien</option>${cs.map(c => `<option>${esc(c)}</option>`).join('')}</select>` : ''}<span style="flex:1"></span>${iosApp ? '' : '<button class="btn" data-a="lprint">Drucken</button>'}<button class="btn pri" data-a="lpdf">Als PDF teilen</button></div><p class="lhint" id="lcount"></p><p class="lhint">„Als PDF teilen“ öffnet das Teilen-Menü. Dort kannst du drucken, in „Dateien“ sichern oder per Mail, AirDrop oder Messenger verschicken. Format: A4, 24 Etiketten pro Seite.</p><div class="lgrid" id="lgrid"></div>`;
+  const lab = e => `<div class="lab">${QR.svg(e.code, 2)}<div><b>${esc(e.name)}</b>${e.sub ? `<em>${esc(e.sub)}</em>` : ''}${e.cat ? `<small>${esc(e.cat)}</small>` : ''}</div></div>`;
+  const draw = () => {
+    const c = $('#lcat') ? $('#lcat').value : '__all';
+    curLabels = [];
+    for (const i of items.filter(i => c === '__all' || i.cat === c)) {
+      if (isUnits(i)) liveUnits(i).forEach(u => curLabels.push({ code: 'LAGER:' + u.id, name: i.name, sub: u.label, cat: i.cat }));
+      else curLabels.push({ code: 'LAGER:' + i.id, name: i.name, sub: '', cat: i.cat });
+    }
+    $('#lgrid').innerHTML = curLabels.map(lab).join('');
+    $('#lcount').textContent = `${curLabels.length} ${curLabels.length === 1 ? 'Etikett' : 'Etiketten'} · ${Math.max(1, Math.ceil(curLabels.length / 24))} ${curLabels.length > 24 ? 'Seiten' : 'Seite'}`;
+  };
   draw(); if ($('#lcat')) $('#lcat').addEventListener('change', draw);
   hideToast(); L.hidden = false; document.body.classList.add('labels-open', 'modal');
+}
+/* PDF der Etiketten: A4, 3 × 8, QR als Vektor, ohne Fremdbibliothek */
+function pdfText(s) {
+  const map = { '€': 128, '‚': 130, '„': 132, '…': 133, '‘': 145, '’': 146, '“': 147, '”': 148, '•': 149, '–': 150, '—': 151 };
+  let out = '';
+  for (const ch of String(s)) {
+    const c = ch.codePointAt(0), b = map[ch] || ((c >= 32 && c < 127) || (c >= 160 && c <= 255) ? c : 63), o = String.fromCharCode(b);
+    out += o === '(' || o === ')' || o === '\\' ? '\\' + o : o;
+  }
+  return out;
+}
+const HB = (() => { const w = {}, set = (chars, v) => { for (const ch of chars) w[ch] = v; };
+  set('ABCDHKNRUVXYÄÜ', 722); set('EFLPSTZ', 667); set('FLTZ', 611); set('GOQÖ', 778); set('M', 833); set('W', 944); set('IJijl.,:;/ ', 278); set('J', 556);
+  set('abcdeghknopqsuvxyzäöüß0123456789', 611); set('aceksvxyz0123456789', 556); set('z', 500); set('frt-()', 333); set('r', 389); set('m', 889); set('w', 778); return w; })();
+const textW = (s, size) => { let t = 0; for (const ch of String(s)) t += HB[ch] || 600; return t / 1000 * size; };
+function wrapText(s, maxW, size, lines) {
+  const out = []; let cur = '';
+  const cut = w => { let k = w.length; while (k > 1 && textW(w.slice(0, k) + '-', size) > maxW) k--; return k; };
+  for (let w of String(s).split(/\s+/).filter(Boolean)) {
+    while (textW(w, size) > maxW) { if (cur) { out.push(cur); cur = ''; } const k = cut(w); out.push(w.slice(0, k) + '-'); w = w.slice(k); }
+    if (!cur) cur = w; else if (textW(cur + ' ' + w, size) <= maxW) cur += ' ' + w; else { out.push(cur); cur = w; }
+  }
+  if (cur) out.push(cur);
+  if (out.length > lines) { out.length = lines; let l = out[lines - 1]; while (l.length > 1 && textW(l + '…', size) > maxW) l = l.slice(0, -1); out[lines - 1] = l + '…'; }
+  return out;
+}
+function labelsPDF(entries) {
+  const W = 595.28, H = 841.89, M = 28, COLS = 3, ROWS = 8, PER = COLS * ROWS, lw = (W - 2 * M) / COLS, lh = (H - 2 * M) / ROWS;
+  const f = n => String(Math.round(n * 100) / 100), pages = [];
+  for (let p = 0; p < Math.max(1, Math.ceil(entries.length / PER)); p++) {
+    let c = '';
+    entries.slice(p * PER, p * PER + PER).forEach((e, i) => {
+      const x = M + (i % COLS) * lw, top = H - M - Math.floor(i / COLS) * lh, y = top - lh;
+      c += `0.7 G 0.5 w [3 3] 0 d ${f(x + 2)} ${f(y + 2)} ${f(lw - 4)} ${f(lh - 4)} re S [] 0 d\n0 g\n`;
+      const mods = QR.encode(e.code), n = mods.length, qs = lh - 24, cell = qs / n, qx = x + 9, qy = y + 9;
+      for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (mods[r][k]) c += `${f(qx + k * cell)} ${f(qy + qs - (r + 1) * cell)} ${f(cell + 0.02)} ${f(cell + 0.02)} re\n`;
+      c += 'f\n';
+      const tx = qx + qs + 8, tw = x + lw - 9 - tx; let ty = top - 21;
+      const line = (font, size, str) => { c += `BT /${font} ${size} Tf ${f(tx)} ${f(ty)} Td (${pdfText(str)}) Tj ET\n`; ty -= size + 3; };
+      wrapText(e.name.toUpperCase(), tw, 8.5, e.sub ? 2 : 3).forEach(t => line('F1', 8.5, t));
+      if (e.sub) { ty -= 3; wrapText(e.sub, tw, 13, 2).forEach(t => line('F1', 13, t)); }
+      if (e.cat) { ty = y + 11; line('F2', 7, wrapText(e.cat.toUpperCase(), tw, 7, 1)[0] || ''); }
+    });
+    pages.push(c);
+  }
+  const objs = ['<< /Type /Catalog /Pages 2 0 R >>', ''], add = o => objs.push(o);
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  const kids = [];
+  for (const c of pages) {
+    add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);
+    add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${objs.length} 0 R >>`);
+    kids.push(objs.length);
+  }
+  objs[1] = `<< /Type /Pages /Kids [${kids.map(k => k + ' 0 R').join(' ')}] /Count ${kids.length} >>`;
+  let out = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const offs = [];
+  objs.forEach((o, i) => { offs.push(out.length); out += `${i + 1} 0 obj\n${o}\nendobj\n`; });
+  const xref = out.length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n${offs.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  const bytes = new Uint8Array(out.length); for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
+  return bytes;
+}
+async function shareLabelsPDF() {
+  if (!curLabels.length) return toast('Keine Etiketten in dieser Auswahl.');
+  if (PREVIEW) return toast('In der Vorschau nicht möglich. In der installierten App klappt es.');
+  let bytes; try { bytes = labelsPDF(curLabels); } catch (e) { return toast('Das PDF konnte nicht erstellt werden.'); }
+  const name = `digitaler-busch-etiketten-${stamp()}.pdf`, blob = new Blob([bytes], { type: 'application/pdf' });
+  let file = null; try { file = new File([blob], name, { type: 'application/pdf' }); } catch (e) {}
+  if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: 'QR-Etiketten' }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 60000);
+  toast('PDF gespeichert: ' + name);
 }
 function closeLabels() { $('#labels').hidden = true; $('#labels').innerHTML = ''; document.body.classList.remove('labels-open'); if ($('#ov').hidden) document.body.classList.remove('modal'); }
 
@@ -943,12 +1061,14 @@ function scanTake() {
     if (mode() === 'note') {
       const k = unit ? 'u:' + unit.id : it.id;
       if (unit && outUnits().has(unit.id)) return setScanMsg(`${nm} ist schon draußen.`);
+      if (!unit && availOf(it) <= (sel.has(k) ? sel.get(k).qty : 0)) return setScanMsg(`${nm}: nichts mehr im Lager.`);
       if (sel.has(k)) { if (!unit) sel.get(k).qty++; } else sel.set(k, { item: it.id, unit: unit ? unit.id : null, qty: 1 });
       renderTake(); return setScanMsg(`✓ ${nm} ausgewählt. Weiter scannen oder „Fertig“.`);
     }
     if (isUnits(it) && !unit) return setScanMsg(`Das ist der Code für alle ${it.name}. Bitte den Code des einzelnen Stücks scannen.`);
     if (unit) return setScanMsg(takeUnit(it, unit, true) ? `✓ ${nm} entnommen` : `${nm} ist schon draußen.`);
-    quickAdd(it, true); setScanMsg(`✓ +1 ${nm} (jetzt ${outQty().get(it.id) || 0} draußen)`);
+    if (!quickAdd(it, true)) return setScanMsg(`${nm}: nichts mehr im Lager (alle ${it.stock} draußen).`);
+    setScanMsg(`✓ +1 ${nm} (jetzt ${outQty().get(it.id) || 0} draußen${hasStock(it) ? ', ' + availOf(it) + ' im Lager' : ''})`);
   });
 }
 function scanRet() {
@@ -977,7 +1097,7 @@ function scanAssign() {
 function stamp() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}`; }
 async function exportData() {
   if (PREVIEW) return toast('In der Vorschau nicht möglich. In der installierten App klappt es.');
-  const data = { app: 'lager', v: 3, at: new Date().toISOString(), items: [...S.items.values()], loans: [...S.loans.values()], projects: [...S.projects.values()] };
+  const data = { app: 'lager', v: 3, at: new Date().toISOString(), items: [...S.items.values()], loans: [...S.loans.values()], projects: [...S.projects.values()], packs: [...S.packs.values()] };
   const name = `digitaler-busch-daten-${stamp()}.json`, blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
   let file = null; try { file = new File([blob], name, { type: 'application/json' }); } catch (e) {}
   const mark = () => { S.meta.lastExport = now(); saveKV(); renderSync(); };
@@ -996,7 +1116,7 @@ function cleanItem(r) {
   if (!r || typeof r.id !== 'string' || !r.id) return null;
   const photo = typeof r.photo === 'string' && /^data:image\/(jpeg|png|webp|gif);base64,/.test(r.photo) && r.photo.length < 2e6 ? r.photo : '';
   const units = Array.isArray(r.units) ? r.units.filter(u => u && typeof u.id === 'string' && u.id).slice(0, 2000).map(u => ({ id: str(u.id, 40), label: str(u.label, 80) || '?' })) : [];
-  return { id: str(r.id, 40), name: str(r.name, 120) || 'Ohne Namen', cat: str(r.cat, 60), code: str(r.code, 500), photo, type: r.type === 'stueck' ? 'stueck' : 'menge', units, del: !!r.del, c: num(r.c), u: num(r.u) };
+  return { id: str(r.id, 40), name: str(r.name, 120) || 'Ohne Namen', cat: str(r.cat, 60), code: str(r.code, 500), photo, type: r.type === 'stueck' ? 'stueck' : 'menge', units, stock: typeof r.stock === 'number' && isFinite(r.stock) && r.stock >= 0 ? Math.floor(r.stock) : null, del: !!r.del, c: num(r.c), u: num(r.u) };
 }
 function cleanLoan(r) {
   if (!r || typeof r.id !== 'string' || !r.id || typeof r.item !== 'string') return null;
@@ -1025,6 +1145,15 @@ async function importFile(f) {
     S.projects.set(p.id, p); pch = true;
   }
   if (pch) DB.put('kv', [{ k: 'projects', v: [...S.projects.values()] }]).catch(dbErr);
+  let kch = false;
+  for (const r of Array.isArray(data.packs) ? data.packs : []) {
+    if (!r || typeof r.id !== 'string' || !r.id) continue;
+    const rows = (Array.isArray(r.rows) ? r.rows : []).filter(x => x && typeof x.item === 'string').slice(0, 2000).map(x => ({ item: str(x.item, 40), unit: str(x.unit, 40), name: str(x.name, 120), unitLabel: str(x.unitLabel, 80), qty: Math.max(1, Math.floor(num(x.qty)) || 1) }));
+    const k = { id: str(r.id, 40), name: str(r.name, 80) || 'Packliste', rows, del: !!r.del, c: num(r.c), u: num(r.u) }, cur = S.packs.get(k.id);
+    if (!cur) added++; else if (k.u > (cur.u || 0)) upd++; else continue;
+    S.packs.set(k.id, k); kch = true;
+  }
+  if (kch) DB.put('kv', [{ k: 'packs', v: [...S.packs.values()] }]).catch(dbErr);
   S.meta.lastImport = now(); saveKV(); renderAll();
   toast(added || upd ? `Übernommen: ${added} neu, ${upd} aktualisiert` : 'Alles schon auf dem neuesten Stand');
 }
@@ -1033,12 +1162,12 @@ function renderSync() {
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const sw = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
   const items = activeItems().length, loans = [...S.loans.values()].filter(l => !l.del).length;
-  $('#appInfo').innerHTML = `<dt>Offline</dt><dd>${sw ? 'bereit' : 'noch nicht bereit – App einmal mit Internet öffnen'}</dd><dt>Installiert</dt><dd>${standalone ? 'ja, vom Home-Bildschirm' : 'nein, läuft im Browser'}</dd><dt>Gespeichert</dt><dd>${items} Gegenstände, ${loans} Einträge, ${openProjects().length} Projekte${DB.memOnly ? ' (nur vorübergehend!)' : ''}</dd><dt>Version</dt><dd>${VERSION}</dd>`;
+  $('#appInfo').innerHTML = `<dt>Offline</dt><dd>${sw ? 'bereit' : 'noch nicht bereit – App einmal mit Internet öffnen'}</dd><dt>Installiert</dt><dd>${standalone ? 'ja, vom Home-Bildschirm' : 'nein, läuft im Browser'}</dd><dt>Gespeichert</dt><dd>${items} Gegenstände, ${loans} Einträge, ${openProjects().length} Projekte, ${openPacks().length} Packlisten${DB.memOnly ? ' (nur vorübergehend!)' : ''}</dd><dt>Version</dt><dd>${VERSION}</dd>`;
 }
 async function wipe() {
   if (!await ask({ title: 'Alle Daten löschen?', text: 'Gegenstände, Fotos und Entnahmen auf diesem Gerät werden gelöscht. Vorher am besten „Daten senden“ als Sicherung. Zum Bestätigen LÖSCHEN eintippen.', ok: 'Endgültig löschen', danger: true, typed: 'LÖSCHEN' })) return;
   await DB.clear().catch(dbErr);
-  S.items.clear(); S.loans.clear(); S.projects.clear(); S.meta = { hideTip: S.meta.hideTip, mode: S.meta.mode }; sel.clear(); saveKV(); outProj = '__all';
+  S.items.clear(); S.loans.clear(); S.projects.clear(); S.packs.clear(); S.meta = { hideTip: S.meta.hideTip, mode: S.meta.mode }; sel.clear(); saveKV(); outProj = '__all';
   renderAll(); toast('Alle Daten gelöscht');
 }
 function loadDemo() {
@@ -1048,9 +1177,15 @@ function loadDemo() {
     ['Fernglas', 'Ausrüstung', nr('FG-', 1, 4)], ['Batterien AA', 'Verbrauch'], ['Batterien 9V', 'Verbrauch'], ['Kabelbinder', 'Verbrauch'], ['Warnweste', 'Ausrüstung'],
     ['Taschenlampe', 'Ausrüstung'], ['Erste-Hilfe-Tasche', 'Ausrüstung'], ['Spanngurt', 'Ausrüstung'], ['Kabeltrommel', 'Werkzeug']
   ];
-  const t = now(), its = d.map(([name, c, units], k) => ({ id: uid(), name, cat: c, photo: '', code: '', type: units ? 'stueck' : 'menge', units: units || [], del: false, c: t, u: t + k }));
+  const STK = { 'Batterien AA': 40, 'Batterien 9V': 12, 'Kabelbinder': 100, 'Warnweste': 10, 'Taschenlampe': 6, 'Erste-Hilfe-Tasche': 4, 'Spanngurt': 12, 'Kabeltrommel': 3 };
+  const t = now(), its = d.map(([name, c, units], k) => ({ id: uid(), name, cat: c, photo: '', code: '', type: units ? 'stueck' : 'menge', units: units || [], stock: units ? null : (STK[name] || 10), del: false, c: t, u: t + k }));
   its.forEach(i => S.items.set(i.id, i)); DB.put('items', its).catch(dbErr);
   if (!openProjects().length) { const ps = ['Übung Nord', 'Werkstatt'].map((name, k) => ({ id: uid(), name, closed: false, c: t, u: t + k })); ps.forEach(saveProject); S.meta.proj = ps[0].id; saveKV(); }
+  if (!openPacks().length) {
+    const by = n => its.find(i => i.name === n), dr = by('Drohne'), fu = by('Funkgerät');
+    const rows = [dr.units[0], dr.units[1]].map(u => ({ item: dr.id, unit: u.id, name: dr.name, unitLabel: u.label, qty: 1 })).concat([fu.units[0], fu.units[1]].map(u => ({ item: fu.id, unit: u.id, name: fu.name, unitLabel: u.label, qty: 1 })), [['Batterien AA', 8], ['Warnweste', 2], ['Erste-Hilfe-Tasche', 1]].map(([n, q]) => ({ item: by(n).id, unit: '', name: n, unitLabel: '', qty: q })));
+    savePack({ id: uid(), name: 'Übung Standard', rows, del: false, c: t });
+  }
   renderAll(); toast('Beispiele geladen. Löschen kannst du sie unter „Bestand“.');
 }
 
@@ -1060,6 +1195,7 @@ function openProjSheet() {
   const row = (id, name, sub) => `<button class="prow" role="radio" aria-checked="${cid === id}" data-a="setproj" data-id="${esc(id)}"><i aria-hidden="true"></i><span><b>${esc(name)}</b><small>${esc(sub)}</small></span></button>`;
   openSheet(`<h2>Projekt wählen</h2><p class="mut" style="margin:4px 0 12px">Alles, was du entnimmst, landet im aktiven Projekt.</p>
     ${openProjects().map(p => row(p.id, p.name, cnt.get(p.id) ? `${cnt.get(p.id)} Stück draußen` : 'nichts draußen')).join('')}${row('', 'Kein Projekt', 'Entnahmen ohne Zuordnung')}
+    ${openPacks().length ? `<h3 class="sec0">MIT PACKLISTE STARTEN</h3>${openPacks().map(p => `<button class="prow" data-a="packstart" data-id="${esc(p.id)}"><i aria-hidden="true" style="border-radius:3px;background:var(--s2)"></i><span><b>${esc(p.name)}</b><small>${p.rows.length} Positionen · neues Projekt</small></span></button>`).join('')}` : ''}
     <div class="newp"><input class="fld" id="npName" placeholder="Neues Projekt, z. B. Übung Süd" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" aria-label="Name des neuen Projekts"><button class="btn olive" data-a="newproj">Anlegen</button></div>
     <p class="err-t" id="npErr" hidden></p>`);
 }
@@ -1086,11 +1222,183 @@ async function closeProject(id) {
   renderAll(); toast(`Projekt „${p.name}“ abgeschlossen`);
 }
 
+/* ---------- Packlisten ---------- */
+let pe = null;
+const openPacks = () => [...S.packs.values()].filter(p => !p.del).sort((a, b) => a.name.localeCompare(b.name, 'de', { numeric: true }));
+function savePack(p) { p.u = now(); S.packs.set(p.id, p); persistOnce(); DB.put('kv', [{ k: 'packs', v: [...S.packs.values()] }]).catch(dbErr); }
+const rowKey = r => (r.unit ? 'u:' + r.unit : 'i:' + r.item);
+function rowLabel(r) {
+  const it = S.items.get(r.item), nm = it && !it.del ? it.name : (r.name || 'Gelöschter Gegenstand');
+  if (!r.unit) return nm;
+  const u = it && liveUnits(it).find(x => x.id === r.unit); return `${nm} ${u ? u.label : (r.unitLabel || '?')}`;
+}
+function rowsFromProject(pid) {
+  const m = new Map();
+  for (const l of [...S.loans.values()].filter(x => !x.del && x.proj === pid)) {
+    if (l.unit) m.set('u:' + l.unit, { item: l.item, unit: l.unit, name: l.name, unitLabel: unitLabel(l), qty: 1 });
+    else { const k = 'i:' + l.item, e = m.get(k); if (e) e.qty += l.qty; else m.set(k, { item: l.item, unit: '', name: l.name, unitLabel: '', qty: l.qty }); }
+  }
+  return [...m.values()].sort((a, b) => rowLabel(a).localeCompare(rowLabel(b), 'de', { numeric: true }));
+}
+function packSession() {
+  const s = S.meta.pack; if (!s) return null;
+  const pk = S.packs.get(s.list), pj = S.projects.get(s.proj);
+  return pk && !pk.del && pj && !pj.closed ? { pk, pj } : null;
+}
+function packStatus(s) {
+  const ol = openLoans().filter(l => l.proj === s.pj.id), uIn = new Set(ol.filter(l => l.unit).map(l => l.unit)), qty = new Map();
+  ol.filter(l => !l.unit).forEach(l => qty.set(l.item, (qty.get(l.item) || 0) + l.qty));
+  const listedU = new Set(), need = new Map();
+  const rows = s.pk.rows.map(r => {
+    if (r.unit) { listedU.add(r.unit); const ok = uIn.has(r.unit); return { r, done: ok, have: ok ? 1 : 0 }; }
+    need.set(r.item, (need.get(r.item) || 0) + r.qty); const have = qty.get(r.item) || 0; return { r, done: have >= r.qty, have: Math.min(have, r.qty) };
+  });
+  const extra = new Map(), addX = (label, n) => extra.set(label, (extra.get(label) || 0) + n);
+  for (const l of ol) { if (l.unit) { if (!listedU.has(l.unit)) addX(loanLabel(l), 1); } else if (!need.has(l.item)) addX(itemName(l), l.qty); }
+  for (const [item, n] of need) { const have = qty.get(item) || 0; if (have > n) addX(rowLabel({ item, unit: '' }), have - n); }
+  return { rows, extras: [...extra].map(([label, n]) => ({ label, n })) };
+}
+function openPacksSheet() {
+  const ps = openPacks();
+  openSheet(`<h2>Packlisten</h2><p class="mut" style="margin:4px 0 12px">„Starten“ legt ein neues Projekt an. Alles, was du dann entnimmst oder scannst, wird auf der Liste abgehakt.</p>
+    ${ps.length ? ps.map(p => `<div class="pkrow"><span><b>${esc(p.name)}</b><small>${p.rows.length} Positionen · ${sum(p.rows, r => r.qty)} Stück</small></span><button class="btn sm ghost" data-a="packedit" data-id="${esc(p.id)}">Bearbeiten</button><button class="btn sm pri" data-a="packstart" data-id="${esc(p.id)}">Starten</button></div>`).join('') : '<p class="note">Noch keine Packlisten. Speichere ein Projekt als Packliste oder lege eine neue an.</p>'}
+    <div class="acts"><button class="btn olive" data-a="packnew">+ Neue Packliste</button><button class="btn ghost" data-a="packfromproj">Aus Projekt erstellen</button></div>`);
+}
+function openPackFromProj() {
+  const ps = [...S.projects.values()].sort((a, b) => (b.c || 0) - (a.c || 0));
+  openSheet(`<h2>Aus Projekt erstellen</h2><p class="mut" style="margin:4px 0 12px">Alles, was in dem Projekt entnommen wurde, kommt auf die Packliste, Einzelstücke mit genauer Bezeichnung.</p>
+    ${ps.map(p => { const n = rowsFromProject(p.id).length; return `<button class="prow" data-a="packfrom" data-id="${esc(p.id)}"${n ? '' : ' disabled'}><i aria-hidden="true" style="border-radius:3px"></i><span><b>${esc(p.name)}</b><small>${n ? n + ' Positionen' : 'nichts entnommen'}${p.closed ? ' · abgeschlossen' : ''}</small></span></button>`; }).join('') || '<p class="note">Noch keine Projekte.</p>'}
+    <button class="btn link" data-a="packs" style="padding-left:0">‹ Zurück zu den Packlisten</button>`);
+}
+function packFromProject(pid) {
+  const p = S.projects.get(pid); if (!p) return;
+  const rows = rowsFromProject(pid); if (!rows.length) return toast('In diesem Projekt wurde nichts entnommen.');
+  let name = p.name, k = 2; while (openPacks().some(x => norm(x.name) === norm(name))) name = `${p.name} (${k++})`;
+  const pk = { id: uid(), name, rows, del: false, c: now() }; savePack(pk);
+  openPackEdit(pk.id); toast(`Packliste „${name}“ gespeichert`);
+}
+function openPackEdit(id) {
+  const p = id ? S.packs.get(id) : null;
+  pe = { id: p ? p.id : uid(), isNew: !p, name: p ? p.name : '', rows: p ? p.rows.map(r => ({ ...r })) : [], add: null, q: '' };
+  renderPackEdit(true);
+}
+function renderPackEdit(top) {
+  if (!pe) return;
+  if ($('#peName')) pe.name = $('#peName').value;
+  const keep = $('#sheet').scrollTop; let body;
+  if (!pe.add) {
+    body = `<label class="lbl" for="peName">Name</label><input class="fld" id="peName" value="${esc(pe.name)}" placeholder="z. B. Übung Standard" autocomplete="off" autocapitalize="sentences" enterkeyhint="done">
+      <h3 class="sec0">POSITIONEN · ${pe.rows.length}</h3>
+      ${pe.rows.length ? `<div class="tklist">${pe.rows.map(r => { const k = rowKey(r); return `<div class="tkr"><span class="lt">${thumb(S.items.get(r.item) || { name: r.name })}</span><span class="tkn">${esc(rowLabel(r))}<small>${r.unit ? 'Einzelstück' : 'Menge'}</small></span>${r.unit ? `<button class="ux" data-a="perm" data-id="${esc(k)}" aria-label="Entfernen">${I.x}</button>` : `<span class="step"><button data-a="peqty" data-id="${esc(k)}" data-d="-1" aria-label="${r.qty > 1 ? 'Eins weniger' : 'Entfernen'}">${r.qty > 1 ? '−' : '×'}</button><output>${r.qty}</output><button data-a="peqty" data-id="${esc(k)}" data-d="1" aria-label="Eins mehr">+</button></span>`}</div>`; }).join('')}</div>` : '<p class="note">Noch leer. Füge Gegenstände hinzu.</p>'}
+      <button class="btn dash" data-a="peadd">+ Gegenstand hinzufügen</button>
+      <p class="err-t" id="peErr" hidden></p>
+      <div class="acts">${pe.isNew ? '' : '<button class="btn ghost danger" data-a="pedel">Löschen</button>'}<button class="btn olive" data-a="pesave">Speichern</button><button class="btn pri" data-a="pestart">Speichern &amp; starten</button></div>`;
+  } else if (pe.add === 'list') {
+    body = `<button class="btn link" data-a="peback" style="padding-left:0">‹ Zurück zur Liste</button>
+      <input type="search" id="peQ" placeholder="Gegenstand suchen" value="${esc(pe.q)}" autocomplete="off" aria-label="Gegenstand suchen" style="margin:8px 0">
+      <div id="peItems"></div>`;
+  } else {
+    const it = S.items.get(pe.add), on = new Set(pe.rows.filter(r => r.unit).map(r => r.unit));
+    body = `<button class="btn link" data-a="peadd" style="padding-left:0">‹ Andere Gegenstände</button>
+      <h3 class="sec0">${esc(it ? it.name : '')}</h3><p class="mut sm" style="margin:0">Stücke antippen, die auf die Liste sollen.</p>
+      <div class="ugrid">${liveUnits(it).map(u => `<button class="ub${on.has(u.id) ? ' on' : ''}" data-a="peunit" data-id="${esc(u.id)}" aria-pressed="${on.has(u.id)}"><b>${esc(u.label)}</b>${on.has(u.id) ? '<small>auf Liste</small>' : ''}</button>`).join('')}</div>
+      <button class="btn olive big" data-a="peback">Fertig</button>`;
+  }
+  openSheet(`<h2>${pe.isNew ? 'Neue Packliste' : 'Packliste bearbeiten'}</h2>${body}`);
+  if (!top) $('#sheet').scrollTop = keep;
+  if (pe.add === 'list') { renderPeItems(); $('#peQ').addEventListener('input', e => { pe.q = e.target.value; renderPeItems(); }); }
+}
+function renderPeItems() {
+  const f = norm(pe.q), its = activeItems().filter(i => !f || norm(i.name + ' ' + i.cat + ' ' + liveUnits(i).map(u => u.label).join(' ')).includes(f));
+  const inList = id => sum(pe.rows.filter(r => r.item === id), r => r.qty);
+  $('#peItems').innerHTML = its.map(i => `<button class="irow" data-a="pepick" data-id="${esc(i.id)}"><span class="lt">${thumb(i)}</span><span class="in">${esc(i.name)}<small>${isUnits(i) ? 'Einzelstücke – Stücke wählen' : 'Menge – antippen = +1'}${inList(i.id) ? ` · ${inList(i.id)} auf Liste` : ''}</small></span>${I.chev}</button>`).join('') || '<p class="empty-s">Nichts gefunden.</p>';
+}
+function pePick(id) {
+  const it = S.items.get(id); if (!it) return;
+  if (isUnits(it)) { pe.add = id; return renderPackEdit(true); }
+  const r = pe.rows.find(x => !x.unit && x.item === id);
+  if (r) r.qty++; else pe.rows.push({ item: id, unit: '', name: it.name, unitLabel: '', qty: 1 });
+  renderPeItems(); toast(`+1 ${it.name} auf der Liste`);
+}
+function peUnit(uidv) {
+  const it = S.items.get(pe.add), u = it && liveUnits(it).find(x => x.id === uidv); if (!u) return;
+  const i = pe.rows.findIndex(r => r.unit === uidv);
+  if (i >= 0) pe.rows.splice(i, 1); else pe.rows.push({ item: it.id, unit: u.id, name: it.name, unitLabel: u.label, qty: 1 });
+  renderPackEdit();
+}
+function peSave() {
+  if ($('#peName')) pe.name = $('#peName').value;
+  const name = clean1(pe.name), err = m => { const e = $('#peErr'); e.textContent = m; e.hidden = false; };
+  if (!name) { err('Bitte einen Namen eingeben.'); $('#peName').focus(); return null; }
+  if (!pe.rows.length) { err('Die Packliste ist noch leer.'); return null; }
+  if (openPacks().some(p => p.id !== pe.id && norm(p.name) === norm(name))) { err('Eine Packliste mit diesem Namen gibt es schon.'); return null; }
+  const old = S.packs.get(pe.id);
+  const rows = pe.rows.map(r => { const it = S.items.get(r.item), u = r.unit && it ? liveUnits(it).find(x => x.id === r.unit) : null; return { item: r.item, unit: r.unit || '', name: it ? it.name : r.name, unitLabel: u ? u.label : (r.unitLabel || ''), qty: r.unit ? 1 : Math.max(1, r.qty) }; });
+  const pk = { ...(old || { c: now() }), id: pe.id, name, rows, del: false }; savePack(pk); return pk;
+}
+async function startPack(listId) {
+  const pk = S.packs.get(listId); if (!pk || pk.del) return;
+  const cur = packSession();
+  if (cur && !await ask({ title: 'Packliste läuft noch', text: `„${esc(cur.pk.name)}“ ist noch offen. Neue Packliste trotzdem starten?`, ok: 'Neu starten' })) return;
+  const d = new Date(), date = `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.`;
+  let name = `${pk.name} · ${date}`, k = 2; while (openProjects().some(p => norm(p.name) === norm(name))) name = `${pk.name} · ${date} (${k++})`;
+  const pj = { id: uid(), name, closed: false, c: now() }; saveProject(pj);
+  S.meta.proj = pj.id; S.meta.pack = { list: pk.id, proj: pj.id }; S.meta.mode = 'quick'; saveKV(); sel.clear();
+  pe = null; closeSheet(); setView('take'); openPackCheck(); toast(`Projekt „${name}“ angelegt`);
+}
+function openPackCheck() { if (!packSession()) return; chk = { kind: 'pack', ticks: new Set(), miss: false, done: false }; hideToast(); $('#check').hidden = false; document.body.classList.add('modal'); renderCheck(); $('#check').scrollTop = 0; }
+function packTake(key) {
+  const s = packSession(); if (!s) return;
+  const r = s.pk.rows.find(x => rowKey(x) === key); if (!r) return;
+  const it = S.items.get(r.item); if (!it || it.del) return toast('Diesen Gegenstand gibt es nicht mehr.');
+  if (r.unit) {
+    const u = liveUnits(it).find(x => x.id === r.unit); if (!u) return toast('Dieses Stück gibt es nicht mehr.');
+    const l = outUnits().get(u.id);
+    if (l) return toast(l.proj === s.pj.id ? 'Schon eingepackt' : `${it.name} ${u.label} ist schon draußen${l.proj ? ' (' + projName(l.proj) + ')' : ''}`);
+    takeUnit(it, u, false, s.pj.id);
+  } else quickAdd(it, false, s.pj.id);
+  renderCheck();
+}
+function renderPackCheck() {
+  const s = packSession(); if (!s) { closeCheck(); return; }
+  const st = packStatus(s), miss = chk.miss, total = st.rows.length, done = st.rows.filter(x => x.done).length, missN = total - done, pct = total ? Math.round(done / total * 100) : 0;
+  const missing = st.rows.filter(x => !x.done).map(x => rowLabel(x.r) + (x.r.unit ? '' : ` (${x.have}/${x.r.qty})`)), uo = outUnits(), keep = $('#check').scrollTop;
+  const rows = st.rows.filter(x => !miss || !x.done).map(x => {
+    const r = x.r, ol = r.unit ? uo.get(r.unit) : null, elsewhere = ol && ol.proj !== s.pj.id;
+    const sub = r.unit ? (x.done ? 'Einzelstück · eingepackt' : elsewhere ? `Einzelstück · schon draußen${ol.proj ? ' (' + projName(ol.proj) + ')' : ''}` : 'Einzelstück · antippen = entnehmen') : (x.done ? 'Menge · vollständig' : availOf(S.items.get(r.item)) < r.qty - x.have ? `Menge · nur noch ${availOf(S.items.get(r.item))} im Lager` : 'Menge · antippen = +1');
+    return `<button class="crow${x.done ? ' on' : x.have ? ' part' : ''}" role="checkbox" aria-checked="${x.done}" data-a="packtake" data-id="${esc(rowKey(r))}"><i class="cbox" aria-hidden="true">${I.check}</i><span class="li"><b>${esc(rowLabel(r))}</b><small${elsewhere && !x.done ? ' style="color:var(--bad)"' : ''}>${esc(sub)}</small></span>${r.unit ? '' : `<span class="qb">${x.have}/${r.qty}</span>`}</button>`;
+  }).join('');
+  const extras = st.extras.length ? `<h2 class="sec">ZUSÄTZLICH MITGENOMMEN</h2>${st.extras.map(e => `<div class="crow xrow"><span class="li"><b>${esc(e.label)}</b><small>nicht auf der Liste</small></span><span class="qb">+${e.n}</span></div>`).join('')}` : '';
+  $('#check').innerHTML = `<header class="top">${$('.top .camo').outerHTML}<button class="hback" data-a="checkclose" aria-label="Schließen">${I.x}</button><h1>PACKLISTE</h1><button class="hbtn" data-a="packscan">${I.scan}<span>Scan</span></button></header>
+    <div class="pbar static"><span><small>Projekt: ${esc(s.pj.name)}</small><b>${esc(s.pk.name)}</b></span></div>
+    <div class="cbody"><div class="cprog"><b>${done}</b><span>von ${total} eingepackt</span></div><div class="pline"><i style="width:${pct}%"></i></div>
+    <p class="mut sm" style="margin:0">Antippen oder scannen = entnehmen und abhaken. Zusätzliche Sachen kannst du ganz normal entnehmen.</p>
+    <div class="mode" role="group" aria-label="Anzeige"><button data-a="chkall" aria-pressed="${!miss}">ALLE</button><button data-a="chkmiss" aria-pressed="${miss}">FEHLT NOCH · ${missN}</button></div>
+    ${rows || '<p class="empty-s"><b>ALLES EINGEPACKT</b></p>'}${extras}</div>
+    <div class="cfoot"><button class="btn pri big" data-a="chkdone">Packen beenden</button></div>
+    ${chk.done ? `<div class="ov"><div class="sheet" role="dialog" aria-label="Ergebnis"><h2 style="color:${missN ? 'var(--bad)' : 'var(--olt)'}">${missN ? `${done} von ${total} eingepackt` : 'Alles eingepackt'}</h2><p class="psub">${missN ? `${missN} ${missN === 1 ? 'Position fehlt' : 'Positionen fehlen'} noch` : 'Die Packliste ist vollständig.'}</p>${missN ? `<p class="lbl" style="color:var(--bad)">Noch nicht gescannt / abgehakt</p><div class="mlist">${missing.map(x => `<div>${esc(x)}</div>`).join('')}</div>` : ''}${st.extras.length ? `<p class="mut sm">Zusätzlich mitgenommen: ${esc(st.extras.map(e => e.n + '× ' + e.label).join(', '))}</p>` : ''}<p class="mut sm">Projekt „${esc(s.pj.name)}“ bleibt aktiv. Zurückgeben wie gewohnt unter „Draußen“.</p><div class="acts"><button class="btn ghost" data-a="chkresume">Weiter packen</button><button class="btn olive" data-a="packend">Beenden</button></div></div></div>` : ''}`;
+  $('#check').scrollTop = keep;
+}
+function scanPack() {
+  openScanner('take', code => {
+    const s = packSession(); if (!s) return setScanMsg('Keine Packliste aktiv.');
+    const r = findByCode(code); if (!r) return setScanMsg('Unbekannter Code.');
+    const { it, unit } = r, nm = unit ? `${it.name} ${unit.label}` : it.name;
+    if (isUnits(it) && !unit) return setScanMsg(`Das ist der Code für alle ${it.name}. Bitte den Code des einzelnen Stücks scannen.`);
+    if (unit) { if (!takeUnit(it, unit, true, s.pj.id)) return setScanMsg(`${nm} ist schon draußen.`); }
+    else if (!quickAdd(it, true, s.pj.id)) return setScanMsg(`${nm}: nichts mehr im Lager.`);
+    const onList = s.pk.rows.some(x => unit ? x.unit === unit.id : (!x.unit && x.item === it.id));
+    renderCheck(); const st = packStatus(s), left = st.rows.filter(x => !x.done).length;
+    setScanMsg(`✓ ${nm}${onList ? '' : ' (zusätzlich)'} · noch ${left} offen`);
+  });
+}
+
 /* ---------- Abhaken & Inventur ---------- */
-function openCheck(kind, proj) { chk = { kind, proj, ticks: new Set(), miss: false, done: false }; hideToast(); $('#check').hidden = false; document.body.classList.add('modal'); renderCheck(); $('#check').scrollTop = 0; }
+function openCheck(kind, proj) { chk = { kind, proj, counts: new Map(), ticks: new Set(), miss: false, done: false }; hideToast(); $('#check').hidden = false; document.body.classList.add('modal'); renderCheck(); $('#check').scrollTop = 0; }
 function closeCheck() { chk = null; $('#check').hidden = true; $('#check').innerHTML = ''; if ($('#ov').hidden && $('#labels').hidden) document.body.classList.remove('modal'); }
 function renderCheck() {
   if (!chk) return;
+  if (chk.kind === 'pack') return renderPackCheck();
   const T = chk.ticks, miss = chk.miss, missing = [], box = `<i class="cbox" aria-hidden="true">${I.check}</i>`;
   let total = 0, done = 0, body = '';
   const crow = (k, name, sub, qty) => { const on = T.has(k); return `<button class="crow${on ? ' on' : ''}" role="checkbox" aria-checked="${on}" data-a="tick" data-id="${esc(k)}">${box}<span class="li"><b>${esc(name)}</b><small>${esc(sub)}</small></span>${qty ? `<span class="qb">${qty}×</span>` : ''}</button>`; };
@@ -1101,7 +1409,7 @@ function renderCheck() {
     for (const r of rows) { total++; if (T.has(r.k)) done++; else missing.push(loanLabel(r.l) + (r.qty > 1 ? ` (${r.qty}×)` : '')); }
     body = rows.filter(r => !miss || !T.has(r.k)).map(r => { const d = daysAgo(r.t); return crow(r.k, loanLabel(r.l), (r.l.unit ? 'Einzelstück' : 'Menge') + (d >= 2 ? ` · draußen seit ${d} Tagen` : ''), r.qty); }).join('');
   } else {
-    const uo = outUnits(), groups = new Map();
+    const uo = outUnits(), oqI = outQty(), groups = new Map();
     for (const it of activeItems()) { const k = it.cat || 'Ohne Kategorie'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(it); }
     for (const c of [...groups.keys()].sort((a, b) => a.localeCompare(b, 'de'))) {
       let sec = '';
@@ -1113,8 +1421,14 @@ function renderCheck() {
           if (!shown.length) continue;
           sec += `<div class="icard"><div class="ich"><b>${esc(it.name)}</b><small>${got} / ${inL.length} da${us.length > inL.length ? ` · ${us.length - inL.length} draußen` : ''}</small></div><div class="ugrid sm">${shown.map(u => { const l = uo.get(u.id), on = T.has('u:' + u.id); return l ? `<button class="ub out" disabled aria-label="${esc(it.name + ' ' + u.label + ', draußen')}"><b>${esc(u.label)}</b><small>${esc(l.proj ? projName(l.proj) : 'draußen')}</small></button>` : `<button class="ub${on ? ' ok' : ''}" role="checkbox" aria-checked="${on}" aria-label="${esc(it.name + ' ' + u.label)}" data-a="tick" data-id="u:${esc(u.id)}"><b>${esc(u.label)}</b>${on ? '<small>✓ da</small>' : ''}</button>`; }).join('')}</div></div>`;
         } else {
+          if (hasStock(it)) {
+            const out = oqI.get(it.id) || 0, soll = Math.max(0, it.stock - out), c = chk.counts.get(it.id), counted = c != null, ok = counted && c === soll;
+            total++; if (ok) done++; else missing.push(counted ? `${it.name}: ${c} statt ${soll}` : `${it.name} (${soll} Stück) – nicht gezählt`);
+            if (!(miss && ok)) sec += `<div class="crow ccnt${ok ? ' on' : counted ? ' part' : ''}"><button class="cbox" data-a="cnt" data-id="${esc(it.id)}" data-v="ok" aria-label="${esc(it.name + ': stimmt, ' + soll + ' Stück')}">${I.check}</button><span class="li"><b>${esc(it.name)}</b><small>Soll im Lager: ${soll}${out ? ` · ${out} draußen` : ''}${counted && !ok ? ` · <b class="warn">${c > soll ? '+' : ''}${c - soll}</b>` : ''}</small></span><span class="step"><button data-a="cnt" data-id="${esc(it.id)}" data-d="-1" aria-label="Eins weniger gezählt">−</button><output>${counted ? c : '–'}</output><button data-a="cnt" data-id="${esc(it.id)}" data-d="1" aria-label="Eins mehr gezählt">+</button></span></div>`;
+            continue;
+          }
           total++; const on = T.has('i:' + it.id); if (on) done++; else missing.push(it.name);
-          if (!(miss && on)) sec += crow('i:' + it.id, it.name, 'Menge · vorhanden', 0);
+          if (!(miss && on)) sec += crow('i:' + it.id, it.name, 'Menge · vorhanden (kein Bestand eingetragen)', 0);
         }
       }
       if (sec) body += `<h2 class="sec">${esc(c)}</h2>${sec}`;
@@ -1124,7 +1438,7 @@ function renderCheck() {
   $('#check').innerHTML = `<header class="top">${$('.top .camo').outerHTML}<button class="hback" data-a="checkclose" aria-label="Schließen">${I.x}</button><h1>${isP ? 'VOLLZÄHLIGKEIT' : 'INVENTUR'}</h1></header>
     <div class="pbar static"><span><small>${isP ? 'Projekt' : 'Prüfung'}</small><b>${esc(isP ? projName(chk.proj) : 'Alles im Lager')}</b></span></div>
     <div class="cbody"><div class="cprog"><b>${done}</b><span>von ${total} abgehakt</span></div><div class="pline"><i style="width:${pct}%"></i></div>
-    <p class="mut sm" style="margin:0">Antippen = abhaken. Die Haken gelten nur für diese Prüfung.</p>
+    <p class="mut sm" style="margin:0">${isP ? 'Antippen = abhaken.' : 'Antippen = abhaken. Bei Mengen: Haken = Anzahl stimmt, sonst mit − / + die gezählte Anzahl einstellen.'} Gilt nur für diese Prüfung.</p>
     <div class="mode" role="group" aria-label="Anzeige"><button data-a="chkall" aria-pressed="${!miss}">ALLE</button><button data-a="chkmiss" aria-pressed="${miss}">FEHLT NOCH · ${missN}</button></div>
     ${!total ? '<p class="empty-s">Hier gibt es nichts zu prüfen.</p>' : body || '<p class="empty-s"><b>ALLES ABGEHAKT</b></p>'}</div>
     <div class="cfoot"><button class="btn pri big" data-a="chkdone">Prüfung beenden</button></div>
@@ -1154,7 +1468,7 @@ const ACT = {
   selclear: () => { sel.clear(); renderTake(); },
   selnext: openTake,
   close: closeSheet,
-  qty: (id, b) => { const e = sel.get(id); if (!e) return; e.qty += Number(b.dataset.d); if (e.qty <= 0) sel.delete(id); else e.qty = Math.min(e.qty, 999); if (!sel.size) { closeSheet(); renderTake(); return; } renderTk(); renderTake(); },
+  qty: (id, b) => { const e = sel.get(id); if (!e) return; e.qty += Number(b.dataset.d); const av = e.unit ? 1 : availOf(S.items.get(e.item)); if (e.qty > av) { e.qty = av; toast(`Nur noch ${av} im Lager`); } if (e.qty <= 0) sel.delete(id); else e.qty = Math.min(e.qty, 999); if (!sel.size) { closeSheet(); renderTake(); return; } renderTk(); renderTake(); },
   selrm: id => { sel.delete(id); if (!sel.size) { closeSheet(); renderTake(); return; } renderTk(); renderTake(); },
   picknote: id => { $('#note').value = id; },
   dotake: doTake,
@@ -1177,6 +1491,7 @@ const ACT = {
   label1: () => openLabels([ed.id]),
   labels: () => openLabels(null),
   lclose: closeLabels,
+  lpdf: shareLabelsPDF,
   lprint: () => { try { window.print(); } catch (e) { toast('Drucken geht hier nicht – bitte Screenshot machen.'); } },
   scantake: scanTake,
   scanret: scanRet,
@@ -1194,12 +1509,35 @@ const ACT = {
   projclose: id => closeProject(id),
   check: id => openCheck('proj', id),
   inventur: () => openCheck('inv'),
+  cnt: (id, b) => { const it = S.items.get(id); if (!it || !chk) return; const soll = Math.max(0, it.stock - (outQty().get(id) || 0)), cur = chk.counts.get(id);
+    if (b.dataset.v === 'ok') { if (cur === soll) chk.counts.delete(id); else chk.counts.set(id, soll); } else chk.counts.set(id, Math.max(0, (cur == null ? soll : cur) + Number(b.dataset.d)));
+    buzz(); renderCheck(); },
+  stk: (id, b) => { const inp = $('#est'); if (!inp || !ed) return; const n = Math.max(0, (parseInt(inp.value, 10) || 0) + Number(b.dataset.d)); inp.value = n; ed.stock = String(n); },
   tick: id => { if (!chk) return; if (chk.ticks.has(id)) chk.ticks.delete(id); else chk.ticks.add(id); buzz(); renderCheck(); },
   chkall: () => { chk.miss = false; renderCheck(); },
   chkmiss: () => { chk.miss = true; renderCheck(); },
   chkdone: () => { chk.done = true; renderCheck(); },
   chkresume: () => { chk.done = false; renderCheck(); },
   checkclose: closeCheck,
+  packs: openPacksSheet,
+  packnew: () => openPackEdit(null),
+  packedit: id => openPackEdit(id),
+  packfromproj: openPackFromProj,
+  packfrom: id => packFromProject(id),
+  packstart: id => startPack(id),
+  packopen: openPackCheck,
+  packtake: id => packTake(id),
+  packscan: scanPack,
+  packend: () => { S.meta.pack = null; saveKV(); closeCheck(); renderAll(); toast('Packliste beendet'); },
+  peadd: () => { if ($('#peName')) pe.name = $('#peName').value; pe.add = 'list'; renderPackEdit(true); },
+  peback: () => { pe.add = null; renderPackEdit(true); },
+  pepick: id => pePick(id),
+  peunit: id => peUnit(id),
+  peqty: (id, b) => { const r = pe.rows.find(x => rowKey(x) === id); if (!r) return; r.qty += Number(b.dataset.d); if (r.qty <= 0) pe.rows = pe.rows.filter(x => x !== r); renderPackEdit(); },
+  perm: id => { pe.rows = pe.rows.filter(x => rowKey(x) !== id); renderPackEdit(); },
+  pesave: () => { const pk = peSave(); if (pk) { toast(`Packliste „${pk.name}“ gespeichert`); openPacksSheet(); } },
+  pestart: () => { const pk = peSave(); if (pk) startPack(pk.id); },
+  pedel: async () => { const pk = S.packs.get(pe.id); if (!pk) return; if (!await ask({ title: `„${pk.name}“ löschen?`, text: 'Die Packliste wird gelöscht. Projekte und Entnahmen bleiben erhalten.', ok: 'Löschen', danger: true })) return; pk.del = true; savePack(pk); openPacksSheet(); toast('Packliste gelöscht'); },
   hidetip: () => { S.meta.hideTip = true; saveKV(); renderTake(); }
 };
 document.addEventListener('click', e => {
@@ -1207,7 +1545,7 @@ document.addEventListener('click', e => {
   if (!b || !b.dataset.a || b.disabled) return;
   const f = ACT[b.dataset.a]; if (f) { e.preventDefault(); f(b.dataset.id, b, e); }
 });
-document.addEventListener('input', e => { const id = e.target && e.target.dataset && e.target.dataset.uid; if (id && ed) { const u = ed.units.find(x => x.id === id); if (u) u.label = e.target.value; } });
+document.addEventListener('input', e => { if (e.target && e.target.id === 'est' && ed) ed.stock = e.target.value.replace(/\D/g, ''); const id = e.target && e.target.dataset && e.target.dataset.uid; if (id && ed) { const u = ed.units.find(x => x.id === id); if (u) u.label = e.target.value; } });
 $('#ov').addEventListener('click', e => { if (e.target === e.currentTarget) closeSheet(); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { if (!$('#scan').hidden) closeScanner(); else if (!$('#check').hidden) closeCheck(); else if (!$('#labels').hidden) closeLabels(); else if ($('#dlg').hidden) closeSheet(); }
@@ -1215,6 +1553,7 @@ document.addEventListener('keydown', e => {
   const id = e.target.id;
   if (id === 'note') { e.preventDefault(); doTake(); }
   else if (id === 'npName') { e.preventDefault(); newProject(); }
+  else if (id === 'peName' || id === 'peQ') { e.preventDefault(); e.target.blur(); }
   else if (id === 'rnName') { e.preventDefault(); ACT.projrensave(e.target.dataset.pid); }
   else if (id === 'enm' || id === 'ect') { e.preventDefault(); saveEdit(); }
   else if (id === 'gp' || id === 'gf' || id === 'gt') { e.preventDefault(); genUnits(); }
@@ -1235,7 +1574,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && $(
     try {
       const [items, loans, kv] = await Promise.all([DB.all('items'), DB.all('loans'), DB.all('kv')]);
       items.forEach(i => S.items.set(i.id, i)); loans.forEach(l => S.loans.set(l.id, l));
-      for (const r of kv) { if (r.k === 'meta') S.meta = r.v || {}; if (r.k === 'projects') (r.v || []).forEach(p => S.projects.set(p.id, p)); }
+      for (const r of kv) { if (r.k === 'meta') S.meta = r.v || {}; if (r.k === 'projects') (r.v || []).forEach(p => S.projects.set(p.id, p)); if (r.k === 'packs') (r.v || []).forEach(p => S.packs.set(p.id, p)); }
     } catch (e) { toast('Gespeicherte Daten konnten nicht geladen werden.'); }
   } else toast('Speicher nicht verfügbar – Daten bleiben nur bis zum Schließen erhalten.');
   setView('take');
