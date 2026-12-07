@@ -19,9 +19,9 @@
    PICTURE: das Kistenraster der Gegenstände, direkt unter dem Modus-Schalter
    COLOUR+TYPE: Khaki-Grund, Oliv, Signalgelb; Saira Stencil One + Barlow Semi Condensed
    LAYOUT: Tarn-Kopfleiste, Inhalt bis 1100px, Tab-Leiste unten; ab 700px Dialoge mittig */
-:root{--bg:#e4ddc6;--s1:#efe9d5;--s2:#d8d0b4;--fld:#f7f3e6;--ink:#1e220d;--mut:#4b5130;--line:#c4bb98;--line2:#8a8a5c;--ol:#3f4a1e;--ol2:#46521f;--olt:#3f4a1e;--deep:#262d10;--kh:#efe8cc;--cr:#d6cc98;--yel:#f2c230;--yink:#1b1e0c;--bad:#8f2418;--st:'Saira Stencil One',Impact,'Arial Narrow Bold',sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14170a;--s1:#1f240f;--s2:#2b3216;--fld:#191d0b;--ink:#ebe4c6;--mut:#b2ab88;--line:#3a4222;--line2:#6b6f45;--ol:#46521f;--ol2:#3a441b;--olt:#c9d08f;--deep:#0c0f05;--bad:#ff8a73;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#14170a;--s1:#1f240f;--s2:#2b3216;--fld:#191d0b;--ink:#ebe4c6;--mut:#b2ab88;--line:#3a4222;--line2:#6b6f45;--ol:#46521f;--ol2:#3a441b;--olt:#c9d08f;--deep:#0c0f05;--bad:#ff8a73;color-scheme:dark}
+:root{--bg:#e4ddc6;--s1:#efe9d5;--s2:#d8d0b4;--fld:#f7f3e6;--ink:#1e220d;--mut:#4b5130;--line:#c4bb98;--line2:#8a8a5c;--ol:#3f4a1e;--ol2:#46521f;--olt:#3f4a1e;--deep:#262d10;--kh:#efe8cc;--cr:#d6cc98;--yel:#f2c230;--yink:#1b1e0c;--bad:#8f2418;--wbg:#f3e4b0;--wedge:#c8641e;--wink:#6e3510;--st:'Saira Stencil One',Impact,'Arial Narrow Bold',sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14170a;--s1:#1f240f;--s2:#2b3216;--fld:#191d0b;--ink:#ebe4c6;--mut:#b2ab88;--line:#3a4222;--line2:#6b6f45;--ol:#46521f;--ol2:#3a441b;--olt:#c9d08f;--deep:#0c0f05;--bad:#ff8a73;--wbg:#3a2e12;--wedge:#d9822b;--wink:#f3c98a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#14170a;--s1:#1f240f;--s2:#2b3216;--fld:#191d0b;--ink:#ebe4c6;--mut:#b2ab88;--line:#3a4222;--line2:#6b6f45;--ol:#46521f;--ol2:#3a441b;--olt:#c9d08f;--deep:#0c0f05;--bad:#ff8a73;--wbg:#3a2e12;--wedge:#d9822b;--wink:#f3c98a;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.4 'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
@@ -86,15 +86,18 @@ input[type=search]{padding-left:42px;background:var(--fld) url("data:image/svg+x
 @media(min-width:700px){.pw{height:110px}}
 .pw img,.lt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph{font:400 34px/1 var(--st);color:#d6cc98}
-.ctag{position:absolute;left:5px;bottom:5px;padding:1px 4px;border-radius:2px;background:rgba(30,34,13,.6);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#d6cc98;max-width:calc(100% - 10px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tile.hot .ctag{max-width:calc(100% - 54px)}
+.ctag{position:absolute;left:5px;top:5px;padding:1px 4px;border-radius:2px;background:rgba(30,34,13,.6);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#d6cc98;max-width:calc(100% - 10px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tw.has-cnt .ctag{max-width:calc(100% - 50px)}
+.band{position:absolute;left:0;right:0;bottom:20%;height:13px;box-shadow:inset 0 2px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.25)}
+.pw.img .band{bottom:0}
+.sw{display:inline-block;flex:none;width:13px;height:13px;margin-right:7px;border-radius:2px;vertical-align:-1px;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
 .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:7px 8px 0;min-height:2.3em;max-height:2.3em;font-size:14px;font-weight:700;line-height:1.15;letter-spacing:.02em;text-transform:uppercase;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
 .tsub{margin:3px 8px 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#c9c29c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tsub.u{color:var(--yel)}
 .cnt{position:absolute;top:5px;right:5px;min-width:34px;height:34px;padding:0 6px;display:flex;align-items:center;justify-content:center;border-radius:3px;background:var(--yel);color:var(--yink);font:400 22px/1 var(--st);pointer-events:none}
 .minus{position:absolute;right:0;top:40px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;border-radius:4px 0 0 0;background:#1e220d;color:var(--yel);font-size:28px;font-weight:700;line-height:1}
 @media(min-width:700px){.minus{top:66px}}
-.chk{position:absolute;top:5px;left:5px;width:30px;height:30px;display:grid;place-items:center;border-radius:3px;background:var(--yel);color:var(--yink);pointer-events:none}
+.chk{position:absolute;top:24px;left:50%;transform:translateX(-50%);width:36px;height:36px;display:grid;place-items:center;border-radius:3px;background:var(--yel);color:var(--yink);pointer-events:none}
 .chk svg.i{width:18px;height:18px;stroke-width:3}
 .tip{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;padding:12px 14px;border-radius:4px;background:var(--s2);font-size:15px}
 .tip p{margin:0;flex:1}
@@ -126,7 +129,7 @@ svg.rack{width:min(260px,70%);height:auto}
 .sec{margin:0 0 8px;padding-bottom:6px;border-bottom:3px solid var(--olt);font:400 20px/1.2 var(--st);letter-spacing:.06em;color:var(--olt)}
 .sec.old{color:var(--bad);border-color:var(--bad)}
 .day{margin-bottom:20px}
-.lrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:8px;padding:10px;border-radius:4px;background:var(--s1);box-shadow:inset 0 0 0 2px var(--line)}
+.lrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:8px;padding:10px 10px 10px 14px;border-radius:4px;background:var(--s1);box-shadow:inset 0 0 0 2px var(--line),inset 6px 0 0 var(--cc,transparent)}
 .qb{flex:none;min-width:46px;height:46px;padding:0 4px;display:flex;align-items:center;justify-content:center;border-radius:3px;background:var(--yel);color:var(--yink);font:400 21px/1 var(--st)}
 .li{flex:1 1 130px}
 .ln{font-weight:700;font-size:17px;line-height:1.15;text-transform:uppercase}
@@ -374,11 +377,55 @@ body.has-sel .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
 .crow.ccnt{flex-wrap:wrap}.crow.ccnt .li{flex:1 1 120px}
 button.cbox{padding:0;cursor:pointer}
 .warn{color:var(--bad);font-weight:700}
+/* Doppelte Namen */
+.dupw{display:flex;gap:12px;align-items:center;margin:0 0 12px;padding:12px 12px 12px 16px;border-radius:4px;background:var(--wbg);box-shadow:inset 5px 0 0 var(--wedge);color:var(--ink);font-size:15px;font-weight:600;line-height:1.3}
+.dupw>svg.i{width:26px;height:26px;color:var(--wink);stroke-width:2.4}
+.dupw p{flex:1;min-width:0;margin:0}
+.dupw b{display:block;font-size:16px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.dupw .btn{flex:none}
+.dupw.col{display:block;margin:12px 0 0;text-align:left}
+.dupw.col b{text-transform:none;letter-spacing:.02em}
+.dupw.col .btn{margin-top:8px}
+.dupw.sm{margin:8px 0 0;padding:10px 12px;font-size:14px;box-shadow:inset 4px 0 0 var(--wedge)}
+.dupw.sm b{font-size:15px}
+.fld.dupf{border-color:var(--wedge)}
+.irow.dup{grid-template-columns:48px minmax(0,1fr) auto}
+.dtag{padding:3px 7px;border-radius:2px;background:var(--wink);color:var(--wbg);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.dupc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dcard{min-width:0;padding:10px;border-radius:4px;background:var(--fld);box-shadow:inset 0 0 0 2px var(--line);border-top:6px solid var(--cc,var(--line));color:var(--mut);font-size:14px;font-weight:600;line-height:1.4}
+.dcard .dh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.dcard .dl{width:28px;height:28px;display:grid;place-items:center;border-radius:3px;background:var(--ol);color:#efe8cc;font:400 17px/1 var(--st)}
+.dcard .lt{width:40px;height:40px;border-radius:3px}
+.dcard .lt>img{width:100%;height:100%;object-fit:cover}
+.dcard .lt .ph{font-size:15px}
+.dcard b{display:block;margin-bottom:2px;color:var(--ink);font-size:15px;line-height:1.2;text-transform:uppercase;overflow-wrap:anywhere}
+.dcard small{font-size:12.5px}
+.dpos{font:700 15px/1 'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;letter-spacing:.06em}
+.dsec{margin:18px 0 8px;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.dopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dopt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:64px;padding:6px 8px;border:2px solid var(--line2);border-radius:4px;background:var(--fld);color:var(--ink);font-weight:700}
+.dopt[aria-pressed=true]{background:var(--ol);border-color:var(--ol);color:#efe8cc}
+.dopt .dv{font-size:28px;line-height:1.05}
+.dopt .dc{display:flex;align-items:center;font-size:18px;line-height:1.15;overflow-wrap:anywhere}
+.dopt small{font-size:13px;font-weight:600;letter-spacing:.04em;opacity:.85}
+.dafter{margin-top:16px;padding:12px 14px;border-radius:4px;background:var(--s2);font-weight:600}
+.dafter>b{display:block;margin-bottom:2px;font-size:14px;letter-spacing:.08em}
+.dafter div{display:flex;gap:8px;margin-top:4px;line-height:1.3}
+.dafter svg.i{width:18px;height:18px;margin-top:1px;stroke-width:3;color:var(--olt)}
 .tile.none{opacity:.5}
 .stockr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.stockr small{font-size:14px;font-weight:600;color:var(--mut)}
 .stockr input{width:76px;height:44px;border:0;border-left:2px solid var(--olt);border-right:2px solid var(--olt);background:var(--fld);color:var(--ink);text-align:center;font:400 22px/1 var(--st)}
 .crow.xrow{min-height:52px;background:transparent;box-shadow:inset 0 0 0 2px var(--line);border:0}
 .check .top .hbtn{margin-left:auto}
+.crowc{margin-bottom:6px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--line)}
+.crowc.open{background:var(--fld);box-shadow:inset 0 0 0 2px var(--olt)}
+.ccb{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 12px;border:0;background:transparent;text-align:left}
+.ccb span{flex:1;min-width:0}.ccb b{display:block;font-size:18px;text-transform:uppercase}.ccb small{display:block;font-size:14px;font-weight:600;color:var(--mut)}
+.ccb em{flex:none;font-style:normal;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--olt)}
+.csq{flex:none;width:36px;height:36px;border-radius:3px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
+.pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:4px 12px 10px}
+.psw{height:48px;display:grid;place-items:center;border:0;border-radius:3px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
+.psw.on{box-shadow:0 0 0 3px var(--s1),0 0 0 5px var(--ink)}.psw svg.i{width:24px;height:24px;stroke-width:3.5}
 .mlist div{padding:9px 12px;margin-bottom:4px;border-radius:3px;background:#f3dcd4;color:#5c160d;font-weight:700;text-transform:uppercase}
 </style>
 <div id="check" class="check" hidden></div>
@@ -461,7 +508,7 @@ const clean1 = s => String(s || '').trim().replace(/\s+/g, ' ');
 const sum = (a, f) => a.reduce((n, x) => n + f(x), 0);
 const DAY = 864e5;
 const JSQR = ['https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js', 'https://unpkg.com/jsqr@1.4.0/dist/jsQR.js'];
-const VERSION = '3.4';
+const VERSION = '3.6';
 const PREVIEW = /*__PREVIEW__*/false;
 
 const ico = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
@@ -472,11 +519,16 @@ const I = {
   check: ico('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
   cam: ico('<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.5"/>'),
   chev: ico('<path d="m9 6 6 6-6 6"/>'),
+  warn: ico('<path d="M12 3 2 21h20L12 3Z"/><path d="M12 10v5M12 18v.5"/>'),
   qr: ico('<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/>')
 };
 
 /* ---------- Zustand ---------- */
-const S = { items: new Map(), loans: new Map(), projects: new Map(), packs: new Map(), meta: {} };
+const S = { items: new Map(), loans: new Map(), projects: new Map(), packs: new Map(), cc: {}, meta: {} };
+/* Kategorie-Farben: [Name, Farbe, Schrift, dunkel] */
+const PAL = [['Signalrot', '#a3352b', '#fff', '#7a271f'], ['Orange', '#c8641e', '#fff', '#9a4b14'], ['Signalgelb', '#d9a91a', '#1b1e0c', '#b08612'], ['Grün', '#4f8a3a', '#fff', '#3a682a'], ['Petrol', '#2f6f6a', '#fff', '#22524e'],
+  ['Blau', '#2f5d8a', '#fff', '#234668'], ['Violett', '#6b4c8a', '#fff', '#503968'], ['Braun', '#7a5230', '#fff', '#5c3d23'], ['Sand', '#c4b384', '#1b1e0c', '#a69567'], ['Grau', '#6b6f6a', '#fff', '#50544f']];
+const PAL_ORDER = [5, 1, 0, 4, 6, 7, 2, 9, 8, 3];
 const sel = new Map();            // Modus „Mit Notiz“: Schlüssel -> { item, unit, qty }
 let view = 'take', cat = '__all', q = '', qOut = '', qItems = '', histOpen = false, ed = null, lastGroups = new Map(), outProj = '__all', chk = null;
 const mode = () => (S.meta.mode === 'note' ? 'note' : 'quick');
@@ -533,8 +585,8 @@ const loanLabel = l => (l.unit ? `${itemName(l)} ${unitLabel(l)}` : itemName(l))
 function findByCode(code) {
   const c = String(code).trim();
   for (const it of activeItems()) {
-    if (it.code === c || 'LAGER:' + it.id === c) return { it, unit: null };
-    if (isUnits(it)) { const u = liveUnits(it).find(x => 'LAGER:' + x.id === c); if (u) return { it, unit: u }; }
+    if (it.code === c || 'LAGER:' + it.id === c || (it.alias && it.alias.includes(c))) return { it, unit: null };
+    if (isUnits(it)) { const u = liveUnits(it).find(x => 'LAGER:' + x.id === c || (x.alias && x.alias.includes(c))); if (u) return { it, unit: u }; }
   }
   return null;
 }
@@ -586,10 +638,10 @@ let sheetOnClose = null, toastT = 0;
 const hideToast = () => { clearTimeout(toastT); $('#toast').hidden = true; };
 function openSheet(html, onClose) { hideToast(); $('#sheet').innerHTML = `<button class="sx" data-a="close" aria-label="Schließen">${I.x}</button>${html}`; $('#ov').hidden = false; $('#sheet').scrollTop = 0; document.body.classList.add('modal'); sheetOnClose = onClose || null; }
 function closeSheet() { if ($('#ov').hidden) return; $('#ov').hidden = true; $('#sheet').innerHTML = ''; document.body.classList.remove('modal'); const f = sheetOnClose; sheetOnClose = null; ed = null; pe = null; if (f) f(); }
-function ask({ title, text = '', ok = 'OK', danger = false, typed = '', alt = '' }) {
+function ask({ title, text = '', ok = 'OK', danger = false, typed = '', alt = '', no = 'Abbrechen' }) {
   return new Promise(res => {
     const box = $('#dlgBox');
-    box.innerHTML = `<h2>${esc(title)}</h2>${text ? `<p>${text}</p>` : ''}${typed ? `<input class="fld" id="dlgIn" autocomplete="off" autocapitalize="characters" placeholder="${esc(typed)}" aria-label="Zur Bestätigung ${esc(typed)} eingeben">` : ''}<div class="acts"><button class="btn" id="dlgNo">Abbrechen</button>${alt ? `<button class="btn ghost" id="dlgAlt">${esc(alt)}</button>` : ''}<button class="btn ${danger ? 'red' : 'pri'}" id="dlgOk">${esc(ok)}</button></div>`;
+    box.innerHTML = `<h2>${esc(title)}</h2>${text ? `<p>${text}</p>` : ''}${typed ? `<input class="fld" id="dlgIn" autocomplete="off" autocapitalize="characters" placeholder="${esc(typed)}" aria-label="Zur Bestätigung ${esc(typed)} eingeben">` : ''}<div class="acts"><button class="btn" id="dlgNo">${esc(no)}</button>${alt ? `<button class="btn ghost" id="dlgAlt">${esc(alt)}</button>` : ''}<button class="btn ${danger ? 'red' : 'pri'}" id="dlgOk">${esc(ok)}</button></div>`;
     $('#dlg').hidden = false;
     const done = v => { $('#dlg').hidden = true; box.innerHTML = ''; res(v); };
     $('#dlgNo').onclick = () => done(false);
@@ -648,7 +700,7 @@ function pickUnit(uidv, itId) {
   if (mode() === 'quick') takeUnit(it, u);
   else selToggle('u:' + u.id, { item: it.id, unit: u.id, qty: 1 });
 }
-const crate = it => `${thumb(it)}${it.cat ? `<span class="ctag">${esc(it.cat)}</span>` : ''}`;
+const crate = it => { const c = catColor(it.cat); return `${thumb(it)}${c ? `<span class="band" style="background:${c[1]}" aria-hidden="true"></span>` : ''}${it.cat ? `<span class="ctag"${c ? ` style="background:${c[1]};color:${c[2]}"` : ''}>${esc(it.cat)}</span>` : ''}`; };
 function tile(it, oq, uo) {
   const units = isUnits(it), us = units ? liveUnits(it) : [], quick = mode() === 'quick';
   const outN = units ? us.filter(u => uo.has(u.id)).length : (oq.get(it.id) || 0);
@@ -656,7 +708,7 @@ function tile(it, oq, uo) {
   const stk = hasStock(it), av = stk ? Math.max(0, it.stock - outN) : 0;
   const sub = units ? `${us.length - outN} / ${us.length} da ›` : stk ? (av ? `${av} / ${it.stock} da${quick ? ' · +1' : ''}` : 'Alle draußen') : (quick ? 'Menge · +1' : 'Menge');
   const aria = units ? `${it.name}, ${us.length - outN} von ${us.length} im Lager. Antippen: Stück wählen` : `${it.name}${outN ? ', ' + outN + ' draußen' : ''}. ${quick ? 'Antippen: 1 Stück entnehmen' : 'Antippen: auswählen'}`;
-  return `<div class="tw"><button class="tile${selN ? ' sel' : ''}${quick && outN && !units ? ' hot' : ''}${stk && !av ? ' none' : ''}" data-a="tile" data-id="${esc(it.id)}" aria-label="${esc(aria)}"><span class="pw">${crate(it)}</span><span class="nm">${esc(it.name)}</span><span class="tsub${units ? ' u' : ''}">${esc(sub)}</span></button>${outN ? `<span class="cnt" aria-hidden="true">${outN}</span>` : ''}${selN ? `<span class="chk">${I.check}</span>` : ''}${quick && !units && outN ? `<button class="minus" data-a="minus" data-id="${esc(it.id)}" aria-label="${esc('Eins weniger: ' + it.name)}">−</button>` : ''}</div>`;
+  return `<div class="tw${outN ? ' has-cnt' : ''}"><button class="tile${selN ? ' sel' : ''}${quick && outN && !units ? ' hot' : ''}${stk && !av ? ' none' : ''}" data-a="tile" data-id="${esc(it.id)}" aria-label="${esc(aria)}"><span class="pw${it.photo ? ' img' : ''}">${crate(it)}</span><span class="nm">${esc(it.name)}</span><span class="tsub${units ? ' u' : ''}">${esc(sub)}</span></button>${outN ? `<span class="cnt" aria-hidden="true">${outN}</span>` : ''}${selN ? `<span class="chk">${I.check}</span>` : ''}${quick && !units && outN ? `<button class="minus" data-a="minus" data-id="${esc(it.id)}" aria-label="${esc('Eins weniger: ' + it.name)}">−</button>` : ''}</div>`;
 }
 const emptyItems = () => `<div class="empty">${rackSVG(false)}<h3>NOCH KEINE GEGENSTÄNDE</h3><p>Lege an, was im Lager liegt. Danach entnimmst du hier mit einem Tipp.</p><button class="btn pri" data-a="newitem">${I.plus} Ersten Gegenstand anlegen</button><button class="btn link" data-a="demo">Erst mal mit Beispielen ausprobieren</button></div>`;
 function renderTake() {
@@ -671,7 +723,7 @@ function renderTake() {
   if (cat !== '__all' && !(cat === '__none' ? noCat : cs.includes(cat))) cat = '__all';
   const list = all.filter(i => (cat === '__all' || (cat === '__none' ? !i.cat : i.cat === cat)) && (!f || norm(i.name + ' ' + i.cat + ' ' + liveUnits(i).map(u => u.label).join(' ')).includes(f)));
   const chips = [['__all', 'Alle'], ...cs.map(c => [c, c]), ...(noCat && cs.length ? [['__none', 'Ohne Kategorie']] : [])];
-  $('#takeChips').innerHTML = cs.length ? chips.map(([k, l]) => `<button class="chip${k === cat ? ' on' : ''}" data-a="cat" data-id="${esc(k)}">${esc(l)}</button>`).join('') : '';
+  $('#takeChips').innerHTML = cs.length ? chips.map(([k, l]) => { const c = k === '__all' || k === '__none' ? null : catColor(k); return `<button class="chip${k === cat ? ' on' : ''}" data-a="cat" data-id="${esc(k)}">${c ? `<i class="sw" style="background:${c[1]}"></i>` : ''}${esc(l)}</button>`; }).join('') : '';
   $('#takeChips').hidden = !cs.length;
   $('#q').parentElement.hidden = !all.length;
   $('#takeGrid').innerHTML = list.map(i => tile(i, oq, uo)).join('');
@@ -746,7 +798,8 @@ function renderOut() {
   $('#outSearchW').hidden = !all.length;
   const row = g => {
     const l = g.l0, meta = [(g.t2 > g.t + 60000 ? 'ab ' : '') + hm(g.t), outProj === '__all' && l.proj ? projName(l.proj) : '', l.note, l.who].filter(Boolean).map(esc).join(' · ');
-    return `<div class="lrow"><span class="qb">${g.qty}×</span><div class="li"><div class="ln">${esc(loanLabel(l))}</div><div class="lm">${meta}</div></div><div class="ra">${g.qty > 1 ? `<button class="btn sm ghost" data-a="ret1" data-id="${esc(g.k)}" aria-label="${esc('1 Stück zurück: ' + loanLabel(l))}">1 zurück</button>` : ''}<button class="btn sm olive" data-a="retg" data-id="${esc(g.k)}" aria-label="${esc((g.qty > 1 ? 'Alle zurück: ' : 'Zurück: ') + loanLabel(l))}">${g.qty > 1 ? 'Alle' : 'Zurück'}</button></div></div>`;
+    const cc = catColor((S.items.get(l.item) || {}).cat);
+    return `<div class="lrow"${cc ? ` style="--cc:${cc[1]}"` : ''}><span class="qb">${g.qty}×</span><div class="li"><div class="ln">${esc(loanLabel(l))}</div><div class="lm">${meta}</div></div><div class="ra">${g.qty > 1 ? `<button class="btn sm ghost" data-a="ret1" data-id="${esc(g.k)}" aria-label="${esc('1 Stück zurück: ' + loanLabel(l))}">1 zurück</button>` : ''}<button class="btn sm olive" data-a="retg" data-id="${esc(g.k)}" aria-label="${esc((g.qty > 1 ? 'Alle zurück: ' : 'Zurück: ') + loanLabel(l))}">${g.qty > 1 ? 'Alle' : 'Zurück'}</button></div></div>`;
   };
   const dayLabel = d => d === 0 ? 'HEUTE' : d === 1 ? 'GESTERN' : `SEIT ${d} TAGEN`;
   $('#outList').innerHTML = !ol.length && all.length ? '<p class="empty-s">Hier ist gerade nichts draußen.</p>' : !ol.length
@@ -783,17 +836,20 @@ function renderItems() {
   const groups = new Map();
   for (const i of list) { const k = i.cat || ''; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(i); }
   const ks = [...groups.keys()].sort((a, b) => a === '' ? 1 : b === '' ? -1 : a.localeCompare(b, 'de'));
-  $('#itemsHead').innerHTML = all.length ? `<span class="mut">${all.length} ${all.length === 1 ? 'Gegenstand' : 'Gegenstände'}${cs.length ? ` in ${cs.length} ${cs.length === 1 ? 'Kategorie' : 'Kategorien'}` : ''}</span><span class="acts l" style="margin:0"><button class="btn sm ghost" data-a="packs">Packlisten</button><button class="btn sm ghost" data-a="inventur">${I.check} Inventur</button><button class="btn sm ghost" data-a="labels">${I.qr} QR-Etiketten</button></span>` : '';
+  $('#itemsHead').innerHTML = all.length ? `<span class="mut">${all.length} ${all.length === 1 ? 'Gegenstand' : 'Gegenstände'}${cs.length ? ` in ${cs.length} ${cs.length === 1 ? 'Kategorie' : 'Kategorien'}` : ''}</span><span class="acts l" style="margin:0"><button class="btn sm ghost" data-a="packs">Packlisten</button><button class="btn sm ghost" data-a="cats">Farben</button><button class="btn sm ghost" data-a="inventur">${I.check} Inventur</button><button class="btn sm ghost" data-a="labels">${I.qr} QR-Etiketten</button></span>` : '';
   $('#itemsSearchW').hidden = all.length < 10;
   const noStk = all.filter(i => !isUnits(i) && !hasStock(i)).length;
-  $('#itemsList').innerHTML = !all.length ? emptyItems() : (noStk ? `<div class="tip"><p><b>Bestand fehlt bei ${noStk} ${noStk === 1 ? 'Gegenstand' : 'Gegenständen'}.</b> Antippen und eintragen, wie viele im Lager sind. Ohne Bestand gibt es keine Grenze beim Entnehmen.</p></div>` : '') + (ks.map(k => `<section class="igrp"><h3>${esc(k || 'Ohne Kategorie')} <span class="mut">${groups.get(k).length}</span></h3>${groups.get(k).map(i => `<button class="irow" data-a="edit" data-id="${esc(i.id)}"><span class="lt">${thumb(i)}</span><span class="in">${esc(i.name)}<small>${isUnits(i) ? `${liveUnits(i).length} Einzelstücke` : hasStock(i) ? `Menge · Bestand ${i.stock}` : 'Menge · <b class="warn">Bestand fehlt</b>'}${i.code ? ' · eigener QR-Code' : ''}</small></span>${I.chev}</button>`).join('')}</section>`).join('') || '<p class="empty-s">Nichts gefunden.</p>');
+  const dg = dupGroups(), dupOf = new Map();
+  for (const [k, g] of dg) g.forEach(i => dupOf.set(i.id, k));
+  const dupBox = dg.size ? `<div class="dupw" role="status">${I.warn}<p><b>${dg.size === 1 ? '1 Name' : dg.size + ' Namen'} doppelt</b>${esc([...dg.values()].map(g => g[0].name).join(', '))}</p><button class="btn sm olive" data-a="dupopen">Prüfen</button></div>` : '';
+  $('#itemsList').innerHTML = !all.length ? emptyItems() : dupBox + (noStk ? `<div class="tip"><p><b>Bestand fehlt bei ${noStk} ${noStk === 1 ? 'Gegenstand' : 'Gegenständen'}.</b> Antippen und eintragen, wie viele im Lager sind. Ohne Bestand gibt es keine Grenze beim Entnehmen.</p></div>` : '') + (ks.map(k => `<section class="igrp"><h3>${k ? `<i class="sw" style="background:${catColor(k)[1]}"></i>` : ''}${esc(k || 'Ohne Kategorie')} <span class="mut">${groups.get(k).length}</span></h3>${groups.get(k).map(i => `<button class="irow${dupOf.has(i.id) ? ' dup' : ''}" data-a="${dupOf.has(i.id) ? 'dupopen' : 'edit'}" data-id="${esc(dupOf.has(i.id) ? dupOf.get(i.id) : i.id)}"><span class="lt">${thumb(i)}</span><span class="in">${esc(i.name)}<small>${isUnits(i) ? `${liveUnits(i).length} Einzelstücke` : hasStock(i) ? `Menge · Bestand ${i.stock}` : 'Menge · <b class="warn">Bestand fehlt</b>'}${i.code ? ' · eigener QR-Code' : ''}</small></span>${dupOf.has(i.id) ? '<span class="dtag">Doppelt</span>' : I.chev}</button>`).join('')}</section>`).join('') || '<p class="empty-s">Nichts gefunden.</p>');
 }
 function openEdit(id) {
   const it = id ? S.items.get(id) : null, cs = cats();
   const preCat = it ? it.cat : (cat !== '__all' && cat !== '__none' ? cat : '');
   openSheet(`<h2>${it ? 'Bearbeiten' : 'Neuer Gegenstand'}</h2>
     <div class="edtop"><button class="phbtn" data-a="photo" id="phBtn" aria-label="Foto aufnehmen oder auswählen"></button>
-      <div><label class="lbl" for="enm">Name</label><input class="fld" id="enm" value="${esc(it ? it.name : '')}" autocomplete="off" autocapitalize="sentences" placeholder="z. B. Drohne">
+      <div><label class="lbl" for="enm">Name</label><input class="fld" id="enm" value="${esc(it ? it.name : '')}" autocomplete="off" autocapitalize="sentences" placeholder="z. B. Drohne"><div id="enmDup"></div>
       <label class="lbl" for="ect">Kategorie</label><input class="fld" id="ect" value="${esc(preCat)}" autocomplete="off" autocapitalize="sentences" placeholder="z. B. Technik"></div></div>
     ${cs.length ? `<div class="chips wrap" style="margin-top:10px">${cs.map(c => `<button class="chip" data-a="pickcat" data-id="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}
     <div id="phRm"></div>
@@ -807,7 +863,7 @@ function openEdit(id) {
     <p class="err-t" id="edErr" hidden></p>
     <div class="acts">${it ? '<button class="btn ghost danger" data-a="delitem">Löschen</button>' : ''}<button class="btn pri" data-a="saveitem">Speichern</button></div>`);
   ed = { id: it ? it.id : uid(), isNew: !it, photo: it ? it.photo || '' : '', code: it ? it.code || '' : '', stock: hasStock(it) ? String(it.stock) : '', type: isUnits(it) ? 'stueck' : 'menge', units: it ? liveUnits(it).map(u => ({ ...u })) : [], gp: 'Nr. ', gf: 1, gt: 10 };
-  renderPh(); renderArt();
+  renderPh(); renderArt(); renderEnmDup();
   $('#phIn').addEventListener('change', onPhoto);
 }
 function renderPh() {
@@ -868,7 +924,7 @@ async function onPhoto(e) {
   if (!f || !ed) return;
   try { ed.photo = await toThumb(f); renderPh(); } catch (err) { edErr('Das Foto konnte nicht gelesen werden.'); }
 }
-function saveEdit() {
+async function saveEdit() {
   const name = clean1($('#enm').value), c = clean1($('#ect').value);
   if (!name) { $('#enm').classList.add('err'); $('#enm').focus(); return edErr('Bitte einen Namen eingeben.'); }
   const old = S.items.get(ed.id);
@@ -887,6 +943,12 @@ function saveEdit() {
     stock = n;
   }
   if (ed.code) { const dup = findByCode(ed.code); if (dup && dup.it.id !== ed.id) return edErr(`Dieser Code gehört schon zu „${dup.it.name}“.`); }
+  const same = sameName(name, ed.id);
+  if (same.length && (!old || dupKey(old.name) !== dupKey(name))) {
+    const r = await ask({ title: `„${name}“ gibt es schon`, text: `Der Gegenstand steht unter ${esc(itemInfo(same[0]))}. Trotzdem einen zweiten mit diesem Namen ${old ? 'speichern' : 'anlegen'}?`, ok: 'Vorhandenen öffnen', alt: old ? 'Trotzdem speichern' : 'Trotzdem anlegen' });
+    if (r === 'ok') return openEdit(same[0].id);
+    if (r !== 'alt' || !ed) return;
+  }
   saveItem({ ...(old || { c: now() }), id: ed.id, name, cat: c, photo: ed.photo || '', code: ed.type === 'menge' ? ed.code || '' : '', type: ed.type, units, stock, del: false });
   closeSheet(); renderAll(); toast(old ? 'Gespeichert' : `„${name}“ angelegt`);
 }
@@ -899,13 +961,145 @@ async function deleteItem() {
   closeSheet(); renderAll(); toast('Gelöscht');
 }
 
+/* ---------- Doppelte Namen ---------- */
+const dupKey = s => norm(clean1(s));
+const sameName = (name, exceptId) => { const k = dupKey(name); return k ? activeItems().filter(i => i.id !== exceptId && dupKey(i.name) === k) : []; };
+const itemInfo = i => `${i.cat || 'Ohne Kategorie'} · ${isUnits(i) ? liveUnits(i).length + ' Einzelstücke' : hasStock(i) ? 'Bestand ' + i.stock : 'Bestand fehlt'}`;
+function dupGroups() {
+  const m = new Map();
+  for (const it of activeItems()) { const k = dupKey(it.name); if (!k) continue; if (!m.has(k)) m.set(k, []); m.get(k).push(it); }
+  const out = new Map();
+  for (const [k, g] of m) if (g.length > 1) out.set(k, g.sort((a, b) => (a.c || 0) - (b.c || 0) || (a.id < b.id ? -1 : 1)));
+  return out;
+}
+function renderEnmDup() {
+  const el = $('#enmDup'), inp = $('#enm'); if (!el || !inp || !ed) return;
+  const hit = sameName(inp.value, ed.id);
+  inp.classList.toggle('dupf', !!hit.length);
+  el.innerHTML = hit.length ? `<div class="dupw col sm" role="status"><b>Gibt es schon im Bestand</b>${hit.map(i => esc(itemInfo(i))).join('<br>')}<br><button class="btn sm ghost" data-a="edit" data-id="${esc(hit[0].id)}">Vorhandenen öffnen</button></div>` : '';
+}
+let dupSt = null;
+const dupSkip = new Set();
+function openDupSheet(key) {
+  const g = dupGroups();
+  if (!key || !g.has(key)) key = [...g.keys()].find(k => !dupSkip.has(k)) || [...g.keys()][0];
+  if (!key) { closeSheet(); return; }
+  dupSt = { key, stk: null, cat: 0, err: '' };
+  renderDup();
+}
+function dupInfo(a, b) {
+  const oq = outQty(), uo = outUnits();
+  const outOf = it => (isUnits(it) ? liveUnits(it).filter(u => uo.has(u.id)).length : (oq.get(it.id) || 0));
+  const mixed = isUnits(a) !== isUnits(b), units = isUnits(a) && !mixed;
+  const sa = hasStock(a) ? a.stock : null, sb = hasStock(b) ? b.stock : null;
+  const needStk = !mixed && !units && sa != null && sb != null && sa !== sb;
+  const stock = needStk ? (dupSt.stk == null ? null : [sa, sb][dupSt.stk]) : (sa != null ? sa : sb);
+  const needCat = !mixed && (a.cat || '') !== (b.cat || '');
+  const al = new Map(liveUnits(a).map(u => [norm(u.label), u]));
+  const both = units ? liveUnits(b).filter(u => al.has(norm(u.label))) : [];
+  const twiceOut = both.filter(u => uo.has(u.id) && uo.has(al.get(norm(u.label)).id));
+  const total = units ? liveUnits(a).length + liveUnits(b).length - both.length : 0;
+  const packs = openPacks().filter(p => p.rows.some(r => r.item === b.id)).length;
+  return { outOf, mixed, units, sa, sb, needStk, stock, needCat, both, twiceOut, total, packs, outSum: outOf(a) + outOf(b) };
+}
+function renderDup(keep) {
+  const g = dupGroups(), grp = dupSt && g.get(dupSt.key);
+  if (!grp) return openDupSheet();
+  const [a, b] = grp, f = dupInfo(a, b), keys = [...g.keys()], st = $('#sheet').scrollTop;
+  const dt = t => new Date(t).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' });
+  const sw = c => { const p = catColor(c); return p ? `<i class="sw" style="background:${p[1]}"></i>` : ''; };
+  const card = (L, it) => { const p = catColor(it.cat), o = f.outOf(it);
+    return `<div class="dcard"${p ? ` style="--cc:${p[1]}"` : ''}><div class="dh"><span class="dl">${L}</span><span class="lt">${thumb(it)}</span></div><b>${esc(it.name)}</b>${sw(it.cat)}${esc(it.cat || 'Ohne Kategorie')}<br>${isUnits(it) ? `${liveUnits(it).length} Einzelstücke` : hasStock(it) ? `Menge · Bestand ${it.stock}` : 'Menge · Bestand fehlt'}<br>${o ? `${o} draußen` : 'nichts draußen'}<br><small>angelegt ${it.c ? dt(it.c) : '–'}</small></div>`; };
+  const opt = (act, i, on, inner) => `<button class="dopt" data-a="${act}" data-id="${i}" aria-pressed="${on}">${inner}<small>wie ${'AB'[i]}</small></button>`;
+  let body = '';
+  if (f.mixed) body = `<p class="note">Einer ist „Menge“, der andere „Einzelstücke“. Das kann die App nicht zusammenführen. Bitte einen umbenennen oder löschen.</p>`;
+  else {
+    if (f.needStk) body += `<h3 class="dsec">Welcher Bestand gilt?</h3><div class="dopts">${[f.sa, f.sb].map((v, i) => opt('dupstk', i, dupSt.stk === i, `<span class="dv">${v}</span>`)).join('')}</div>`;
+    if (f.needCat) body += `<h3 class="dsec">Kategorie</h3><div class="dopts">${[a.cat, b.cat].map((c, i) => opt('dupcat', i, dupSt.cat === i, `<span class="dc">${sw(c)}${esc(c || 'Ohne Kategorie')}</span>`)).join('')}</div>`;
+    if (f.units) body += `<h3 class="dsec">Stücke</h3><p class="note" style="margin:0">${f.both.length ? `${f.both.length === 1 ? 'Eine Bezeichnung gibt' : f.both.length + ' Bezeichnungen gibt'} es bei beiden (${esc(f.both.slice(0, 3).map(u => u.label).join(', '))}${f.both.length > 3 ? ' …' : ''}). Gleich bezeichnete Stücke werden zu einem.` : 'Keine Bezeichnung gibt es bei beiden.'} Zusammen ${f.total} Stücke.${f.twiceOut.length ? `<br><span class="warn">${esc(f.twiceOut.map(u => u.label).join(', '))} ist bei beiden als draußen gebucht und steht danach zweimal unter „Draußen“.</span>` : ''}</p>`;
+    const after = [
+      `Ein Gegenstand „${esc(a.name)}“${f.units ? ` mit ${f.total} Stücken` : f.stock != null ? ` mit Bestand ${f.stock}` : ''}`,
+      f.outSum ? `${f.outSum} Stück draußen bleiben gebucht` : '',
+      f.packs ? `${f.packs === 1 ? '1 Packliste wird' : f.packs + ' Packlisten werden'} angepasst` : '',
+      'Alte QR-Aufkleber von A und B funktionieren weiter',
+      'Beim nächsten Abgleich übernehmen die anderen Geräte das'
+    ].filter(Boolean);
+    body += `<div class="dafter"><b>DANACH</b>${after.map(x => `<div>${I.check}<span>${x}</span></div>`).join('')}</div>`;
+  }
+  openSheet(`<h2>Doppelt <small class="mut dpos">· ${keys.indexOf(dupSt.key) + 1} von ${keys.length}</small></h2>
+    <p class="mut" style="margin:4px 0 14px">Zwei Gegenstände heißen <b style="color:var(--ink)">„${esc(a.name)}“</b>.${f.mixed ? '' : ' Zusammenführen macht daraus einen.'}</p>
+    <div class="dupc">${card('A', a)}${card('B', b)}</div>${body}
+    ${dupSt.err ? `<p class="err-t">${esc(dupSt.err)}</p>` : ''}
+    <div class="acts"><button class="btn ghost" data-a="dupskip">Überspringen</button>${f.mixed ? `<button class="btn pri" data-a="dupren" data-id="${esc(b.id)}">B umbenennen</button>` : `<button class="btn pri" data-a="dupmerge"${f.needStk && dupSt.stk == null ? ' style="opacity:.6"' : ''}>Zusammenführen</button>`}</div>
+    ${f.mixed ? '' : `<p class="c" style="margin:10px 0 0"><button class="btn link" data-a="dupren" data-id="${esc(b.id)}">Sind zwei verschiedene Dinge? B umbenennen</button></p>`}`);
+  if (keep) $('#sheet').scrollTop = st;
+}
+function skipDup() {
+  if (dupSt) dupSkip.add(dupSt.key);
+  const nx = [...dupGroups().keys()].find(k => !dupSkip.has(k));
+  if (nx) return openDupSheet(nx);
+  closeSheet(); toast('Hinweis bleibt unter „Bestand“');
+}
+function mergeDup() {
+  const grp = dupSt && dupGroups().get(dupSt.key); if (!grp) return openDupSheet();
+  const [a, b] = grp, f = dupInfo(a, b);
+  if (f.mixed) return;
+  if (f.needStk && dupSt.stk == null) { dupSt.err = 'Bitte zuerst wählen, welcher Bestand gilt.'; return renderDup(true); }
+  if (!f.units && f.stock != null && f.stock < f.outSum) { dupSt.err = `Gerade sind ${f.outSum} draußen. Der Bestand muss mindestens ${f.outSum} sein.`; return renderDup(true); }
+  const alias = [...(a.alias || [])], add = c => { if (c && !alias.includes(c)) alias.push(c); };
+  add('LAGER:' + b.id); (b.alias || []).forEach(add);
+  let code = a.code || '';
+  if (b.code) { if (!code) code = b.code; else add(b.code); }
+  const units = liveUnits(a).map(u => ({ ...u }));
+  if (f.units) {
+    const al = new Map(units.map(u => [norm(u.label), u]));
+    for (const u of liveUnits(b)) {
+      const t = al.get(norm(u.label));
+      if (t) t.alias = [...new Set([...(t.alias || []), 'LAGER:' + u.id, ...(u.alias || [])])];
+      else { const n = { ...u }; units.push(n); al.set(norm(u.label), n); }
+    }
+  }
+  saveItem({ ...a, cat: f.needCat ? [a.cat, b.cat][dupSt.cat] : a.cat, photo: a.photo || b.photo || '', code, alias, units, stock: f.units ? null : f.stock });
+  saveItem({ ...b, del: true, photo: '', code: '', into: a.id });
+  for (const [k, e] of [...sel]) if (e.item === b.id) sel.delete(k);
+  fixMerged();
+  renderAll();
+  const nx = [...dupGroups().keys()].find(k => !dupSkip.has(k));
+  if (nx) openDupSheet(nx); else closeSheet();
+  toast(`„${a.name}“ zusammengeführt`);
+}
+/* Verweise auf zusammengeführte Gegenstände umhängen (auch nach dem Übernehmen) */
+function resolveRef(itemId, unitId) {
+  let it = S.items.get(itemId), n = 0;
+  while (it && it.del && it.into && n++ < 8) it = S.items.get(it.into);
+  if (!it || it.del || it.id === itemId) return null;
+  let unit = unitId || '';
+  if (unit && !liveUnits(it).some(u => u.id === unit)) { const t = liveUnits(it).find(u => u.alias && u.alias.includes('LAGER:' + unit)); if (t) unit = t.id; }
+  return { item: it.id, unit };
+}
+function fixMerged() {
+  if (![...S.items.values()].some(i => i.del && i.into)) return;
+  const ls = [];
+  for (const l of S.loans.values()) { const r = resolveRef(l.item, l.unit); if (r) ls.push({ ...l, item: r.item, unit: r.unit }); }
+  if (ls.length) saveLoans(ls);
+  for (const p of S.packs.values()) {
+    if (!p.rows.some(r => resolveRef(r.item, r.unit))) continue;
+    const m = new Map();
+    for (const r0 of p.rows) {
+      const x = resolveRef(r0.item, r0.unit), r = x ? { ...r0, item: x.item, unit: x.unit } : { ...r0 }, k = rowKey(r), e = m.get(k);
+      if (e) { if (!r.unit) e.qty += r.qty; } else m.set(k, r);
+    }
+    p.rows = [...m.values()]; savePack(p);
+  }
+}
+
 /* QR-Etiketten */
 let curLabels = [];
 function openLabels(ids) {
   const items = ids ? ids.map(id => S.items.get(id)).filter(Boolean) : activeItems(), cs = cats(), iosApp = navigator.standalone === true;
   const L = $('#labels');
   L.innerHTML = `<div class="lbar"><button class="btn" data-a="lclose">Schließen</button>${!ids && cs.length ? `<select id="lcat" aria-label="Kategorie"><option value="__all">Alle Kategorien</option>${cs.map(c => `<option>${esc(c)}</option>`).join('')}</select>` : ''}<span style="flex:1"></span>${iosApp ? '' : '<button class="btn" data-a="lprint">Drucken</button>'}<button class="btn pri" data-a="lpdf">Als PDF teilen</button></div><p class="lhint" id="lcount"></p><p class="lhint">„Als PDF teilen“ öffnet das Teilen-Menü. Dort kannst du drucken, in „Dateien“ sichern oder per Mail, AirDrop oder Messenger verschicken. Format: A4, 24 Etiketten pro Seite.</p><div class="lgrid" id="lgrid"></div>`;
-  const lab = e => `<div class="lab">${QR.svg(e.code, 2)}<div><b>${esc(e.name)}</b>${e.sub ? `<em>${esc(e.sub)}</em>` : ''}${e.cat ? `<small>${esc(e.cat)}</small>` : ''}</div></div>`;
+  const lab = e => `<div class="lab"${catColor(e.cat) ? ` style="border-left:6px solid ${catColor(e.cat)[1]}"` : ''}>${QR.svg(e.code, 2)}<div><b>${esc(e.name)}</b>${e.sub ? `<em>${esc(e.sub)}</em>` : ''}${e.cat ? `<small>${esc(e.cat)}</small>` : ''}</div></div>`;
   const draw = () => {
     const c = $('#lcat') ? $('#lcat').value : '__all';
     curLabels = [];
@@ -951,7 +1145,9 @@ function labelsPDF(entries) {
     let c = '';
     entries.slice(p * PER, p * PER + PER).forEach((e, i) => {
       const x = M + (i % COLS) * lw, top = H - M - Math.floor(i / COLS) * lh, y = top - lh;
-      c += `0.7 G 0.5 w [3 3] 0 d ${f(x + 2)} ${f(y + 2)} ${f(lw - 4)} ${f(lh - 4)} re S [] 0 d\n0 g\n`;
+      c += `0.7 G 0.5 w [3 3] 0 d ${f(x + 2)} ${f(y + 2)} ${f(lw - 4)} ${f(lh - 4)} re S [] 0 d\n`;
+      const cc = catColor(e.cat); if (cc) { const h = cc[1]; c += `${[1, 3, 5].map(k => f(parseInt(h.slice(k, k + 2), 16) / 255)).join(' ')} rg ${f(x + 2)} ${f(y + 2)} 4 ${f(lh - 4)} re f\n`; }
+      c += '0 g\n';
       const mods = QR.encode(e.code), n = mods.length, qs = lh - 24, cell = qs / n, qx = x + 9, qy = y + 9;
       for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (mods[r][k]) c += `${f(qx + k * cell)} ${f(qy + qs - (r + 1) * cell)} ${f(cell + 0.02)} ${f(cell + 0.02)} re\n`;
       c += 'f\n';
@@ -1097,7 +1293,7 @@ function scanAssign() {
 function stamp() { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}`; }
 async function exportData() {
   if (PREVIEW) return toast('In der Vorschau nicht möglich. In der installierten App klappt es.');
-  const data = { app: 'lager', v: 3, at: new Date().toISOString(), items: [...S.items.values()], loans: [...S.loans.values()], projects: [...S.projects.values()], packs: [...S.packs.values()] };
+  const data = { app: 'lager', v: 3, at: new Date().toISOString(), items: [...S.items.values()], loans: [...S.loans.values()], projects: [...S.projects.values()], packs: [...S.packs.values()], catcolors: S.cc };
   const name = `digitaler-busch-daten-${stamp()}.json`, blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
   let file = null; try { file = new File([blob], name, { type: 'application/json' }); } catch (e) {}
   const mark = () => { S.meta.lastExport = now(); saveKV(); renderSync(); };
@@ -1115,8 +1311,12 @@ const num = v => (typeof v === 'number' && isFinite(v) ? v : 0);
 function cleanItem(r) {
   if (!r || typeof r.id !== 'string' || !r.id) return null;
   const photo = typeof r.photo === 'string' && /^data:image\/(jpeg|png|webp|gif);base64,/.test(r.photo) && r.photo.length < 2e6 ? r.photo : '';
-  const units = Array.isArray(r.units) ? r.units.filter(u => u && typeof u.id === 'string' && u.id).slice(0, 2000).map(u => ({ id: str(u.id, 40), label: str(u.label, 80) || '?' })) : [];
-  return { id: str(r.id, 40), name: str(r.name, 120) || 'Ohne Namen', cat: str(r.cat, 60), code: str(r.code, 500), photo, type: r.type === 'stueck' ? 'stueck' : 'menge', units, stock: typeof r.stock === 'number' && isFinite(r.stock) && r.stock >= 0 ? Math.floor(r.stock) : null, del: !!r.del, c: num(r.c), u: num(r.u) };
+  const al = (a, n) => (Array.isArray(a) ? a.filter(x => typeof x === 'string' && x).slice(0, n).map(x => x.slice(0, 500)) : []);
+  const units = Array.isArray(r.units) ? r.units.filter(u => u && typeof u.id === 'string' && u.id).slice(0, 2000).map(u => { const o = { id: str(u.id, 40), label: str(u.label, 80) || '?' }, a = al(u.alias, 50); if (a.length) o.alias = a; return o; }) : [];
+  const o = { id: str(r.id, 40), name: str(r.name, 120) || 'Ohne Namen', cat: str(r.cat, 60), code: str(r.code, 500), photo, type: r.type === 'stueck' ? 'stueck' : 'menge', units, stock: typeof r.stock === 'number' && isFinite(r.stock) && r.stock >= 0 ? Math.floor(r.stock) : null, del: !!r.del, c: num(r.c), u: num(r.u) };
+  const a = al(r.alias, 300); if (a.length) o.alias = a;
+  if (typeof r.into === 'string' && r.into) o.into = str(r.into, 40);
+  return o;
 }
 function cleanLoan(r) {
   if (!r || typeof r.id !== 'string' || !r.id || typeof r.item !== 'string') return null;
@@ -1126,6 +1326,7 @@ async function importFile(f) {
   let data;
   try { data = JSON.parse(await f.text()); } catch (e) { return toast('Diese Datei kann ich nicht lesen.'); }
   if (!data || data.app !== 'lager') return toast('Das ist keine Datei aus dieser Lager-App.');
+  const dupBefore = new Set(dupGroups().keys());
   let added = 0, upd = 0;
   for (const [key, fn] of [['items', cleanItem], ['loans', cleanLoan]]) {
     const ups = [];
@@ -1154,8 +1355,20 @@ async function importFile(f) {
     S.packs.set(k.id, k); kch = true;
   }
   if (kch) DB.put('kv', [{ k: 'packs', v: [...S.packs.values()] }]).catch(dbErr);
+  let cch = false;
+  if (data.catcolors && typeof data.catcolors === 'object') for (const [k, v] of Object.entries(data.catcolors)) {
+    if (!v || typeof k !== 'string' || !(v.i >= 0 && v.i < PAL.length)) continue;
+    const cur = S.cc[k]; if (cur && num(v.u) <= (cur.u || 0)) continue;
+    S.cc[k.slice(0, 80)] = { i: Math.floor(v.i), auto: !!v.auto, u: num(v.u) }; cch = true;
+  }
+  if (cch) saveCC();
+  fixMerged();
   S.meta.lastImport = now(); saveKV(); renderAll();
-  toast(added || upd ? `Übernommen: ${added} neu, ${upd} aktualisiert` : 'Alles schon auf dem neuesten Stand');
+  const msg = added || upd ? `Übernommen: ${added} neu, ${upd} aktualisiert` : 'Alles schon auf dem neuesten Stand';
+  const nd = [...dupGroups()].filter(([k]) => !dupBefore.has(k));
+  if (!nd.length) return toast(msg);
+  const r = await ask({ title: 'Übernommen', text: `${added} neu, ${upd} aktualisiert.<span class="dupw col"><b>${nd.length === 1 ? '1 Name ist' : nd.length + ' Namen sind'} jetzt doppelt</b>${esc(nd.map(([, g]) => g[0].name).join(', '))}. Vermutlich auf beiden Geräten getrennt angelegt.</span>`, ok: 'Jetzt prüfen', no: 'Später' });
+  if (r === 'ok') { setView('items'); dupSkip.clear(); openDupSheet(nd[0][0]); } else toast('Hinweis bleibt unter „Bestand“');
 }
 function renderSync() {
   $('#syncInfo').innerHTML = `Zuletzt gesendet: <b>${S.meta.lastExport ? fmtTime(S.meta.lastExport) : 'noch nie'}</b> · Zuletzt übernommen: <b>${S.meta.lastImport ? fmtTime(S.meta.lastImport) : 'noch nie'}</b>`;
@@ -1167,7 +1380,7 @@ function renderSync() {
 async function wipe() {
   if (!await ask({ title: 'Alle Daten löschen?', text: 'Gegenstände, Fotos und Entnahmen auf diesem Gerät werden gelöscht. Vorher am besten „Daten senden“ als Sicherung. Zum Bestätigen LÖSCHEN eintippen.', ok: 'Endgültig löschen', danger: true, typed: 'LÖSCHEN' })) return;
   await DB.clear().catch(dbErr);
-  S.items.clear(); S.loans.clear(); S.projects.clear(); S.packs.clear(); S.meta = { hideTip: S.meta.hideTip, mode: S.meta.mode }; sel.clear(); saveKV(); outProj = '__all';
+  S.items.clear(); S.loans.clear(); S.projects.clear(); S.packs.clear(); S.cc = {}; S.meta = { hideTip: S.meta.hideTip, mode: S.meta.mode }; sel.clear(); saveKV(); outProj = '__all';
   renderAll(); toast('Alle Daten gelöscht');
 }
 function loadDemo() {
@@ -1220,6 +1433,31 @@ async function closeProject(id) {
   if (S.meta.proj === id) { S.meta.proj = ''; saveKV(); }
   if (r !== 'alt' || !n) outProj = '__all';
   renderAll(); toast(`Projekt „${p.name}“ abgeschlossen`);
+}
+
+/* ---------- Kategorie-Farben ---------- */
+let catOpen = null;
+function saveCC() { DB.put('kv', [{ k: 'catcolors', v: S.cc }]).catch(dbErr); }
+function ensureCatColors() {
+  const cs = cats(); let ch = false;
+  const used = new Set(cs.map(c => S.cc[norm(c)]).filter(Boolean).map(v => v.i));
+  for (const c of cs) {
+    const k = norm(c); if (S.cc[k]) continue;
+    const i = PAL_ORDER.find(x => !used.has(x)); const v = i == null ? PAL_ORDER[used.size % PAL.length] : i;
+    S.cc[k] = { i: v, auto: true, u: now() }; used.add(v); ch = true;
+  }
+  if (ch) saveCC();
+}
+const catColor = c => { if (!c) return null; const v = S.cc[norm(c)]; return v && PAL[v.i] ? PAL[v.i] : null; };
+function openCatSheet(keep) {
+  const cs = cats(), st = $('#sheet').scrollTop;
+  const cnt = c => activeItems().filter(i => i.cat === c).length;
+  openSheet(`<h2>Kategorien &amp; Farben</h2><p class="mut" style="margin:4px 0 12px">Jede Kategorie bekommt automatisch eine Farbe. Antippen, um sie selbst zu wählen.</p>
+    ${cs.length ? cs.map(c => { const v = S.cc[norm(c)] || {}, p = catColor(c) || PAL[9], open = catOpen === c;
+      return `<div class="crowc${open ? ' open' : ''}"><button class="ccb" data-a="catopen" data-id="${esc(c)}" aria-expanded="${open}"><i class="csq" style="background:${p[1]}"></i><span><b>${esc(c)}</b><small>${esc(p[0])} · ${v.auto === false ? 'selbst gewählt' : 'automatisch'} · ${cnt(c)} ${cnt(c) === 1 ? 'Gegenstand' : 'Gegenstände'}</small></span><em>${open ? 'Fertig' : 'Farbe ›'}</em></button>
+        ${open ? `<div class="pal">${PAL.map((q, i) => `<button class="psw${v.i === i ? ' on' : ''}" style="background:${q[1]};color:${q[2]}" data-a="catpick" data-id="${i}" data-cat="${esc(c)}" aria-label="${esc(q[0])}" aria-pressed="${v.i === i}">${v.i === i ? I.check : ''}</button>`).join('')}</div><button class="btn sm ghost" data-a="catauto" data-id="${esc(c)}" style="margin:0 12px 12px">Automatisch</button>` : ''}</div>`; }).join('')
+      : '<p class="note">Noch keine Kategorien. Sie entstehen, wenn du bei Gegenständen eine Kategorie einträgst.</p>'}`);
+  if (keep) $('#sheet').scrollTop = st;
 }
 
 /* ---------- Packlisten ---------- */
@@ -1431,7 +1669,7 @@ function renderCheck() {
           if (!(miss && on)) sec += crow('i:' + it.id, it.name, 'Menge · vorhanden (kein Bestand eingetragen)', 0);
         }
       }
-      if (sec) body += `<h2 class="sec">${esc(c)}</h2>${sec}`;
+      if (sec) body += `<h2 class="sec">${catColor(c) ? `<i class="sw" style="background:${catColor(c)[1]}"></i>` : ''}${esc(c)}</h2>${sec}`;
     }
   }
   const missN = total - done, pct = total ? Math.round(done / total * 100) : 0, isP = chk.kind === 'proj', st = $('#check').scrollTop;
@@ -1448,7 +1686,7 @@ function renderCheck() {
 
 /* ---------- Navigation ---------- */
 const HEAD = { take: ['ENTNAHME', 'scantake', 'scan', 'Scan'], out: ['DRAUSSEN', 'scanret', 'scan', 'Scan'], items: ['BESTAND', 'newitem', 'plus', 'Neu'], sync: ['ABGLEICH', '', '', ''] };
-function renderAll() { renderTake(); renderOut(); renderItems(); renderSync(); }
+function renderAll() { ensureCatColors(); renderTake(); renderOut(); renderItems(); renderSync(); }
 function setView(v) {
   view = v;
   for (const k of Object.keys(HEAD)) $('#v-' + k).hidden = k !== v;
@@ -1520,6 +1758,10 @@ const ACT = {
   chkresume: () => { chk.done = false; renderCheck(); },
   checkclose: closeCheck,
   packs: openPacksSheet,
+  cats: () => { catOpen = null; openCatSheet(); },
+  catopen: id => { catOpen = catOpen === id ? null : id; openCatSheet(true); },
+  catpick: (id, b) => { S.cc[norm(b.dataset.cat)] = { i: Number(id), auto: false, u: now() }; saveCC(); renderAll(); openCatSheet(true); },
+  catauto: id => { delete S.cc[norm(id)]; ensureCatColors(); renderAll(); openCatSheet(true); },
   packnew: () => openPackEdit(null),
   packedit: id => openPackEdit(id),
   packfromproj: openPackFromProj,
@@ -1538,14 +1780,20 @@ const ACT = {
   pesave: () => { const pk = peSave(); if (pk) { toast(`Packliste „${pk.name}“ gespeichert`); openPacksSheet(); } },
   pestart: () => { const pk = peSave(); if (pk) startPack(pk.id); },
   pedel: async () => { const pk = S.packs.get(pe.id); if (!pk) return; if (!await ask({ title: `„${pk.name}“ löschen?`, text: 'Die Packliste wird gelöscht. Projekte und Entnahmen bleiben erhalten.', ok: 'Löschen', danger: true })) return; pk.del = true; savePack(pk); openPacksSheet(); toast('Packliste gelöscht'); },
-  hidetip: () => { S.meta.hideTip = true; saveKV(); renderTake(); }
+  hidetip: () => { S.meta.hideTip = true; saveKV(); renderTake(); },
+  dupopen: id => { dupSkip.clear(); openDupSheet(id); },
+  dupstk: id => { dupSt.stk = Number(id); dupSt.err = ''; renderDup(true); },
+  dupcat: id => { dupSt.cat = Number(id); renderDup(true); },
+  dupmerge: mergeDup,
+  dupskip: skipDup,
+  dupren: id => openEdit(id)
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]');
   if (!b || !b.dataset.a || b.disabled) return;
   const f = ACT[b.dataset.a]; if (f) { e.preventDefault(); f(b.dataset.id, b, e); }
 });
-document.addEventListener('input', e => { if (e.target && e.target.id === 'est' && ed) ed.stock = e.target.value.replace(/\D/g, ''); const id = e.target && e.target.dataset && e.target.dataset.uid; if (id && ed) { const u = ed.units.find(x => x.id === id); if (u) u.label = e.target.value; } });
+document.addEventListener('input', e => { if (e.target && e.target.id === 'enm' && ed) renderEnmDup(); if (e.target && e.target.id === 'est' && ed) ed.stock = e.target.value.replace(/\D/g, ''); const id = e.target && e.target.dataset && e.target.dataset.uid; if (id && ed) { const u = ed.units.find(x => x.id === id); if (u) u.label = e.target.value; } });
 $('#ov').addEventListener('click', e => { if (e.target === e.currentTarget) closeSheet(); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { if (!$('#scan').hidden) closeScanner(); else if (!$('#check').hidden) closeCheck(); else if (!$('#labels').hidden) closeLabels(); else if ($('#dlg').hidden) closeSheet(); }
@@ -1574,7 +1822,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && $(
     try {
       const [items, loans, kv] = await Promise.all([DB.all('items'), DB.all('loans'), DB.all('kv')]);
       items.forEach(i => S.items.set(i.id, i)); loans.forEach(l => S.loans.set(l.id, l));
-      for (const r of kv) { if (r.k === 'meta') S.meta = r.v || {}; if (r.k === 'projects') (r.v || []).forEach(p => S.projects.set(p.id, p)); if (r.k === 'packs') (r.v || []).forEach(p => S.packs.set(p.id, p)); }
+      for (const r of kv) { if (r.k === 'meta') S.meta = r.v || {}; if (r.k === 'projects') (r.v || []).forEach(p => S.projects.set(p.id, p)); if (r.k === 'packs') (r.v || []).forEach(p => S.packs.set(p.id, p)); if (r.k === 'catcolors') S.cc = r.v || {}; }
     } catch (e) { toast('Gespeicherte Daten konnten nicht geladen werden.'); }
   } else toast('Speicher nicht verfügbar – Daten bleiben nur bis zum Schließen erhalten.');
   setView('take');
