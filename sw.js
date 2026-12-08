@@ -1,5 +1,5 @@
 /* Service Worker: hält die App offline verfügbar. Bei einem Update die Versionsnummer erhöhen. */
-const CACHE = 'busch-v3.6';
+const CACHE = 'busch-v3.7';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const LIBS = ['https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js', 'https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap'];
 

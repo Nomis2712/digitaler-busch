@@ -374,6 +374,8 @@ body.has-sel .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
 .packp b{display:block;font:400 21px/1.15 var(--st);letter-spacing:.04em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .packp .pp{flex:none;text-align:right}.packp .pp b{font-size:26px;color:#f2c230}
 .crow.part{box-shadow:inset 0 0 0 2px var(--yel)}
+.qb.pq{background:#e8a33a}
+.cprog .btn{margin-left:auto;align-self:center}
 .crow.ccnt{flex-wrap:wrap}.crow.ccnt .li{flex:1 1 120px}
 button.cbox{padding:0;cursor:pointer}
 .warn{color:var(--bad);font-weight:700}
@@ -508,7 +510,7 @@ const clean1 = s => String(s || '').trim().replace(/\s+/g, ' ');
 const sum = (a, f) => a.reduce((n, x) => n + f(x), 0);
 const DAY = 864e5;
 const JSQR = ['https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js', 'https://unpkg.com/jsqr@1.4.0/dist/jsQR.js'];
-const VERSION = '3.6';
+const VERSION = '3.7';
 const PREVIEW = /*__PREVIEW__*/false;
 
 const ico = d => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
@@ -783,7 +785,7 @@ function renderOut() {
   $('#outChips').innerHTML = pchips.length > 1 ? pchips.map(([k, l, n]) => `<button class="chip${k === outProj ? ' on' : ''}" data-a="outproj" data-id="${esc(k)}">${esc(l)} · ${n}</button>`).join('') : '';
   $('#outChips').hidden = pchips.length < 2;
   const sp = outProj && outProj !== '__all' ? S.projects.get(outProj) : null;
-  $('#outTools').innerHTML = sp ? `${ol.length ? `<button class="btn pri big" data-a="check" data-id="${esc(sp.id)}">${I.check} Vollzähligkeit abhaken</button>` : ''}<div class="acts l"><button class="btn sm ghost" data-a="packfrom" data-id="${esc(sp.id)}">Als Packliste speichern</button><button class="btn sm ghost" data-a="projren" data-id="${esc(sp.id)}">Umbenennen</button><button class="btn sm ghost danger" data-a="projclose" data-id="${esc(sp.id)}">Projekt abschließen</button></div>` : '';
+  $('#outTools').innerHTML = sp ? `${ol.length ? `<button class="btn pri big" data-a="check" data-id="${esc(sp.id)}">${I.check} Vollzähligkeit abhaken</button>` : ''}<div class="acts l">${ol.length ? `<button class="btn sm ghost" data-a="projpdf" data-id="${esc(sp.id)}">Liste drucken (PDF)</button>` : ''}<button class="btn sm ghost" data-a="packfrom" data-id="${esc(sp.id)}">Als Packliste speichern</button><button class="btn sm ghost" data-a="projren" data-id="${esc(sp.id)}">Umbenennen</button><button class="btn sm ghost danger" data-a="projclose" data-id="${esc(sp.id)}">Projekt abschließen</button></div>` : '';
   for (const l of ol) {
     const k = [l.item, l.unit || '', norm(l.note), norm(l.who), l.proj || '', sod(l.t)].join('|');
     let g = groups.get(k); if (!g) groups.set(k, g = { k, ls: [], qty: 0, t: l.t, t2: l.t, l0: l });
@@ -1159,6 +1161,10 @@ function labelsPDF(entries) {
     });
     pages.push(c);
   }
+  return pdfDoc(pages, W, H);
+}
+/* PDF zusammensetzen (Helvetica-Bold = F1, Helvetica = F2) */
+function pdfDoc(pages, W, H) {
   const objs = ['<< /Type /Catalog /Pages 2 0 R >>', ''], add = o => objs.push(o);
   add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
   add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
@@ -1180,15 +1186,84 @@ async function shareLabelsPDF() {
   if (!curLabels.length) return toast('Keine Etiketten in dieser Auswahl.');
   if (PREVIEW) return toast('In der Vorschau nicht möglich. In der installierten App klappt es.');
   let bytes; try { bytes = labelsPDF(curLabels); } catch (e) { return toast('Das PDF konnte nicht erstellt werden.'); }
-  const name = `digitaler-busch-etiketten-${stamp()}.pdf`, blob = new Blob([bytes], { type: 'application/pdf' });
+  return sharePDF(bytes, `digitaler-busch-etiketten-${stamp()}.pdf`, 'QR-Etiketten');
+}
+async function sharePDF(bytes, name, title) {
+  const blob = new Blob([bytes], { type: 'application/pdf' });
   let file = null; try { file = new File([blob], name, { type: 'application/pdf' }); } catch (e) {}
   if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file], title: 'QR-Etiketten' }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.share({ files: [file], title }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
   }
   const url = URL.createObjectURL(blob), a = document.createElement('a');
   a.href = url; a.download = name; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 60000);
   toast('PDF gespeichert: ' + name);
+}
+/* Projektliste als PDF zum Ausdrucken und Abhaken auf Papier */
+function projRows(pid) {
+  const m = new Map();
+  for (const l of openLoans().filter(x => x.proj === pid)) {
+    const k = l.item + '|' + (l.unit || ''); let e = m.get(k);
+    if (!e) { const it = S.items.get(l.item); m.set(k, e = { name: itemName(l), nr: l.unit ? unitLabel(l) : '', qty: 0, notes: [], cat: (it && !it.del && it.cat) || '' }); }
+    e.qty += l.qty; const n = clean1(l.note || ''); if (n && !e.notes.includes(n)) e.notes.push(n);
+  }
+  return [...m.values()];
+}
+function projPDF(pid) {
+  const W = 595.28, H = 841.89, M = 40, BOT = 62, f = n => String(Math.round(n * 100) / 100);
+  const rows = projRows(pid), name = projName(pid), sum = rows.reduce((a, r) => a + r.qty, 0);
+  const dt = new Date().toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const X = { cb: M, name: M + 24, nr: M + 150, qtyR: M + 276, gez: M + 288, note: M + 346 };
+  const groups = new Map();
+  for (const r of rows) { const k = r.cat || 'Ohne Kategorie'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
+  const pages = []; let c = '', y = 0;
+  const txt = (font, size, x, yy, str, gray) => { c += `${gray != null ? gray + ' g ' : ''}BT /${font} ${size} Tf ${f(x)} ${f(yy)} Td (${pdfText(str)}) Tj ET${gray != null ? ' 0 g' : ''}\n`; };
+  const head = first => {
+    c = ''; y = H - M;
+    if (first) {
+      txt('F1', 8, M, y - 8, 'DIGITALER BUSCH · PROJEKTLISTE', 0.33); y -= 14;
+      wrapText(name, W - 2 * M, 20, 2).forEach(t => { txt('F1', 20, M, y - 18, t); y -= 24; });
+      txt('F2', 9.5, M, y - 10, `Stand: ${dt} · ${rows.length} ${rows.length === 1 ? 'Position' : 'Positionen'} · ${sum} Stück draußen`, 0.2); y -= 26;
+    } else { txt('F1', 8, M, y - 8, `${name.toUpperCase()} · FORTSETZUNG`, 0.33); y -= 22; }
+    [['OK', X.cb], ['GEGENSTAND', X.name], ['NR. / BEZ.', X.nr], ['GEZÄHLT', X.gez], ['NOTIZ / ZWECK', X.note]].forEach(([t, x]) => txt('F1', 7.5, x, y - 8, t));
+    txt('F1', 7.5, X.qtyR - textW('MENGE', 7.5), y - 8, 'MENGE');
+    y -= 12; c += `1.5 w ${f(M)} ${f(y)} m ${f(W - M)} ${f(y)} l S\n`; y -= 2;
+  };
+  const need = h => { if (y - h < BOT) { pages.push(c); head(false); } };
+  head(true);
+  for (const k of [...groups.keys()].sort((a, b) => a.localeCompare(b, 'de'))) {
+    const g = groups.get(k).sort((a, b) => (a.name + ' ' + a.nr).localeCompare(b.name + ' ' + b.nr, 'de', { numeric: true }));
+    need(18 + 26); y -= 8;
+    c += `0.945 g ${f(M)} ${f(y - 15)} ${f(W - 2 * M)} 15 re f 0 g\n`;
+    const cc = catColor(k); if (cc) c += `${[1, 3, 5].map(i => f(parseInt(cc[1].slice(i, i + 2), 16) / 255)).join(' ')} rg ${f(M)} ${f(y - 15)} 4 15 re f 0 g\n`;
+    const ct = k.toUpperCase(); txt('F1', 8.5, M + 10, y - 11, ct); txt('F2', 8.5, M + 18 + textW(ct, 8.5), y - 11, `${g.length} ${g.length === 1 ? 'Position' : 'Positionen'}`, 0.33);
+    y -= 15;
+    for (const r of g) {
+      const nl = r.notes.length ? wrapText(r.notes.join('; '), W - M - X.note, 8.5, 2) : [], rh = nl.length > 1 ? 30 : 24;
+      need(rh);
+      const base = y - 15.5;
+      c += `0.8 w ${f(X.cb)} ${f(base - 1.5)} 10 10 re S\n`;
+      txt('F1', 10, X.name, base, wrapText(r.name, X.nr - X.name - 6, 10, 1)[0] || '');
+      txt('F2', 10, X.nr, base, r.nr ? (wrapText(r.nr, X.qtyR - X.nr - 40, 10, 1)[0] || '') : '–');
+      const q = String(r.qty); txt('F1', 10, X.qtyR - textW(q, 10), base, q);
+      if (r.qty > 1) c += `0.8 w ${f(X.gez)} ${f(base - 2)} m ${f(X.gez + 44)} ${f(base - 2)} l S\n`;
+      nl.forEach((t, i) => txt('F2', 8.5, X.note, base - i * 10, t, 0.2));
+      y -= rh; c += `0.75 w 0.78 G ${f(M)} ${f(y)} m ${f(W - M)} ${f(y)} l S 0 G\n`;
+    }
+  }
+  need(84); y = Math.min(y - 48, 100);
+  const sw = (W - 2 * M - 36) / 3.4, sx = [M, M + 1.3 * sw + 18, M + 2.1 * sw + 36], wd = [1.3 * sw, 0.8 * sw, 1.3 * sw];
+  ['GEPRÜFT VON', 'DATUM', 'UNTERSCHRIFT'].forEach((t, i) => { c += `1 w ${f(sx[i])} ${f(y)} m ${f(sx[i] + wd[i])} ${f(y)} l S\n`; txt('F1', 7.5, sx[i], y - 10, t, 0.2); });
+  pages.push(c);
+  const out = pages.map((pc, i) => { c = pc; txt('F2', 7.5, M, 28, `Erstellt mit Digitaler Busch · ${wrapText(name, 300, 7.5, 1)[0] || ''}`, 0.4); const pn = `Seite ${i + 1} von ${pages.length}`; txt('F2', 7.5, W - M - textW(pn, 7.5), 28, pn, 0.4); return c; });
+  return pdfDoc(out, W, H);
+}
+async function shareProjPDF(pid) {
+  if (!projRows(pid).length) return toast('In diesem Projekt ist gerade nichts draußen.');
+  if (PREVIEW) return toast('In der Vorschau nicht möglich. In der installierten App klappt es.');
+  let bytes; try { bytes = projPDF(pid); } catch (e) { return toast('Das PDF konnte nicht erstellt werden.'); }
+  const slug = projName(pid).toLowerCase().replace(/[^a-z0-9äöüß]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'projekt';
+  return sharePDF(bytes, `projektliste-${slug}-${stamp()}.pdf`, 'Projektliste ' + projName(pid));
 }
 function closeLabels() { $('#labels').hidden = true; $('#labels').innerHTML = ''; document.body.classList.remove('labels-open'); if ($('#ov').hidden) document.body.classList.remove('modal'); }
 
@@ -1223,10 +1298,10 @@ function camErr(e) {
 async function openScanner(mode_, onCode) {
   closeScanner(); hideToast();
   $('#scan').hidden = false; document.body.classList.add('modal');
-  $('#scanTitle').textContent = { take: 'ENTNAHME SCANNEN', ret: 'RÜCKGABE SCANNEN', assign: 'CODE ZUWEISEN' }[mode_];
+  $('#scanTitle').textContent = { take: 'ENTNAHME SCANNEN', ret: 'RÜCKGABE SCANNEN', assign: 'CODE ZUWEISEN', check: 'ABHAKEN SCANNEN' }[mode_];
   setScanMsg('Kamera wird gestartet …');
   if (PREVIEW) return setScanMsg('Die Kamera funktioniert erst in der installierten App.');
-  const me = scan = { onCode, last: '', lastT: 0, stop: false, timer: 0, stream: null, det: null };
+  const me = scan = { onCode, last: '', lastT: 0, stop: false, timer: 0, stream: null, det: null, cool: mode_ === 'check' ? 1000 : 2500 };
   try {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('nocam');
     const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
@@ -1241,13 +1316,13 @@ async function openScanner(mode_, onCode) {
   } catch (e) { if (!me.stop) setScanMsg(camErr(e)); }
 }
 function gotCode(me, code) {
-  const t = now(); if (code === me.last && t - me.lastT < 2500) return;
+  const t = now(); if (code === me.last && t - me.lastT < me.cool) return;
   me.last = code; me.lastT = t; buzz(); me.onCode(code);
 }
 function closeScanner() {
   if (scan) { scan.stop = true; clearTimeout(scan.timer); if (scan.stream) scan.stream.getTracks().forEach(t => t.stop()); }
   scan = null; const v = $('#vid'); if (v) v.srcObject = null;
-  $('#scan').hidden = true; if ($('#ov').hidden && $('#labels').hidden) document.body.classList.remove('modal');
+  $('#scan').hidden = true; if ($('#ov').hidden && $('#labels').hidden && $('#check').hidden) document.body.classList.remove('modal');
 }
 function scanTake() {
   openScanner('take', code => {
@@ -1631,21 +1706,55 @@ function scanPack() {
   });
 }
 
+function scanCheck() {
+  if (!chk || chk.kind === 'pack') return;
+  openScanner('check', code => {
+    if (!chk) return;
+    const r = findByCode(code); if (!r) return setScanMsg('Unbekannter Code.');
+    const { it, unit } = r, nm = unit ? `${it.name} ${unit.label}` : it.name;
+    if (isUnits(it) && !unit) return setScanMsg(`Das ist der Code für alle ${it.name}. Bitte den Code des einzelnen Stücks scannen.`);
+    const msg = chk.kind === 'proj' ? checkScanProj(it, unit, nm) : checkScanInv(it, unit, nm);
+    renderCheck(); setScanMsg(`${msg} · ${chk.doneN} von ${chk.totalN}`);
+  });
+}
+function checkScanProj(it, unit, nm) {
+  const u = unit ? unit.id : '', k = it.id + '|' + u;
+  const qty = openLoans().filter(l => l.proj === chk.proj && l.item === it.id && (l.unit || '') === u).reduce((a, l) => a + l.qty, 0);
+  if (!qty) return `⚠ ${nm} gehört nicht zu „${projName(chk.proj)}“`;
+  const n = chk.pc.get(k) || 0;
+  if (chk.ticks.has(k) || n >= qty) return qty === 1 ? `${nm} ist schon abgehakt` : `${nm}: schon alle ${qty} gezählt`;
+  chk.pc.set(k, n + 1); if (n + 1 >= qty) chk.ticks.add(k);
+  return qty === 1 ? `✓ ${nm} abgehakt` : `✓ ${nm}: ${n + 1} von ${qty}${n + 1 >= qty ? ' – vollständig' : ''}`;
+}
+function checkScanInv(it, unit, nm) {
+  if (unit) {
+    if (outUnits().has(unit.id)) return `${nm} ist gerade draußen und zählt nicht zur Inventur`;
+    const k = 'u:' + unit.id; if (chk.ticks.has(k)) return `${nm} ist schon abgehakt`;
+    chk.ticks.add(k); return `✓ ${nm} abgehakt`;
+  }
+  if (hasStock(it)) {
+    const soll = Math.max(0, it.stock - (outQty().get(it.id) || 0)), c = (chk.counts.get(it.id) || 0) + 1;
+    chk.counts.set(it.id, c); return `✓ ${nm}: ${c} gezählt (Soll ${soll})`;
+  }
+  const k = 'i:' + it.id; if (chk.ticks.has(k)) return `${nm} ist schon abgehakt`;
+  chk.ticks.add(k); return `✓ ${nm} abgehakt`;
+}
+
 /* ---------- Abhaken & Inventur ---------- */
-function openCheck(kind, proj) { chk = { kind, proj, counts: new Map(), ticks: new Set(), miss: false, done: false }; hideToast(); $('#check').hidden = false; document.body.classList.add('modal'); renderCheck(); $('#check').scrollTop = 0; }
+function openCheck(kind, proj) { chk = { kind, proj, counts: new Map(), ticks: new Set(), pc: new Map(), miss: false, done: false, totalN: 0, doneN: 0 }; hideToast(); $('#check').hidden = false; document.body.classList.add('modal'); renderCheck(); $('#check').scrollTop = 0; }
 function closeCheck() { chk = null; $('#check').hidden = true; $('#check').innerHTML = ''; if ($('#ov').hidden && $('#labels').hidden) document.body.classList.remove('modal'); }
 function renderCheck() {
   if (!chk) return;
   if (chk.kind === 'pack') return renderPackCheck();
   const T = chk.ticks, miss = chk.miss, missing = [], box = `<i class="cbox" aria-hidden="true">${I.check}</i>`;
   let total = 0, done = 0, body = '';
-  const crow = (k, name, sub, qty) => { const on = T.has(k); return `<button class="crow${on ? ' on' : ''}" role="checkbox" aria-checked="${on}" data-a="tick" data-id="${esc(k)}">${box}<span class="li"><b>${esc(name)}</b><small>${esc(sub)}</small></span>${qty ? `<span class="qb">${qty}×</span>` : ''}</button>`; };
+  const crow = (k, name, sub, qty, pn) => { const on = T.has(k), part = !on && pn > 0; return `<button class="crow${on ? ' on' : part ? ' part' : ''}" role="checkbox" aria-checked="${on ? 'true' : part ? 'mixed' : 'false'}" data-a="tick" data-id="${esc(k)}">${box}<span class="li"><b>${esc(name)}</b><small>${esc(sub)}</small></span>${qty ? `<span class="qb${part ? ' pq' : ''}">${part ? `${pn}/${qty}` : qty + '×'}</span>` : ''}</button>`; };
   if (chk.kind === 'proj') {
     const m = new Map();
     for (const l of openLoans().filter(x => x.proj === chk.proj)) { const k = l.item + '|' + (l.unit || ''); let e = m.get(k); if (!e) m.set(k, e = { k, l, qty: 0, t: l.t }); e.qty += l.qty; e.t = Math.min(e.t, l.t); }
     const rows = [...m.values()].sort((a, b) => loanLabel(a.l).localeCompare(loanLabel(b.l), 'de', { numeric: true }));
-    for (const r of rows) { total++; if (T.has(r.k)) done++; else missing.push(loanLabel(r.l) + (r.qty > 1 ? ` (${r.qty}×)` : '')); }
-    body = rows.filter(r => !miss || !T.has(r.k)).map(r => { const d = daysAgo(r.t); return crow(r.k, loanLabel(r.l), (r.l.unit ? 'Einzelstück' : 'Menge') + (d >= 2 ? ` · draußen seit ${d} Tagen` : ''), r.qty); }).join('');
+    for (const r of rows) { total++; const pn = chk.pc.get(r.k) || 0; if (T.has(r.k)) done++; else missing.push(loanLabel(r.l) + (r.qty > 1 ? (pn ? ` (${pn} von ${r.qty})` : ` (${r.qty}×)`) : '')); }
+    body = rows.filter(r => !miss || !T.has(r.k)).map(r => { const d = daysAgo(r.t); return crow(r.k, loanLabel(r.l), (r.l.unit ? 'Einzelstück' : 'Menge') + (d >= 2 ? ` · draußen seit ${d} Tagen` : ''), r.qty, chk.pc.get(r.k) || 0); }).join('');
   } else {
     const uo = outUnits(), oqI = outQty(), groups = new Map();
     for (const it of activeItems()) { const k = it.cat || 'Ohne Kategorie'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(it); }
@@ -1673,10 +1782,11 @@ function renderCheck() {
     }
   }
   const missN = total - done, pct = total ? Math.round(done / total * 100) : 0, isP = chk.kind === 'proj', st = $('#check').scrollTop;
+  chk.totalN = total; chk.doneN = done;
   $('#check').innerHTML = `<header class="top">${$('.top .camo').outerHTML}<button class="hback" data-a="checkclose" aria-label="Schließen">${I.x}</button><h1>${isP ? 'VOLLZÄHLIGKEIT' : 'INVENTUR'}</h1></header>
     <div class="pbar static"><span><small>${isP ? 'Projekt' : 'Prüfung'}</small><b>${esc(isP ? projName(chk.proj) : 'Alles im Lager')}</b></span></div>
-    <div class="cbody"><div class="cprog"><b>${done}</b><span>von ${total} abgehakt</span></div><div class="pline"><i style="width:${pct}%"></i></div>
-    <p class="mut sm" style="margin:0">${isP ? 'Antippen = abhaken.' : 'Antippen = abhaken. Bei Mengen: Haken = Anzahl stimmt, sonst mit − / + die gezählte Anzahl einstellen.'} Gilt nur für diese Prüfung.</p>
+    <div class="cbody"><div class="cprog"><b>${done}</b><span>von ${total} abgehakt</span>${total ? `<button class="btn olive" data-a="chkscan">${I.scan} Scannen</button>` : ''}</div><div class="pline"><i style="width:${pct}%"></i></div>
+    <p class="mut sm" style="margin:0">${isP ? 'Antippen oder scannen = abhaken. Bei Mengen zählt jeder Scan 1 Stück, Antippen hakt alle ab.' : 'Antippen oder scannen = abhaken. Bei Mengen zählt jeder Scan 1 Stück, der Haken heißt „Anzahl stimmt“, mit − / + stellst du die Zahl ein.'} Gilt nur für diese Prüfung.</p>
     <div class="mode" role="group" aria-label="Anzeige"><button data-a="chkall" aria-pressed="${!miss}">ALLE</button><button data-a="chkmiss" aria-pressed="${miss}">FEHLT NOCH · ${missN}</button></div>
     ${!total ? '<p class="empty-s">Hier gibt es nichts zu prüfen.</p>' : body || '<p class="empty-s"><b>ALLES ABGEHAKT</b></p>'}</div>
     <div class="cfoot"><button class="btn pri big" data-a="chkdone">Prüfung beenden</button></div>
@@ -1751,7 +1861,9 @@ const ACT = {
     if (b.dataset.v === 'ok') { if (cur === soll) chk.counts.delete(id); else chk.counts.set(id, soll); } else chk.counts.set(id, Math.max(0, (cur == null ? soll : cur) + Number(b.dataset.d)));
     buzz(); renderCheck(); },
   stk: (id, b) => { const inp = $('#est'); if (!inp || !ed) return; const n = Math.max(0, (parseInt(inp.value, 10) || 0) + Number(b.dataset.d)); inp.value = n; ed.stock = String(n); },
-  tick: id => { if (!chk) return; if (chk.ticks.has(id)) chk.ticks.delete(id); else chk.ticks.add(id); buzz(); renderCheck(); },
+  tick: id => { if (!chk) return; if (chk.ticks.has(id)) { chk.ticks.delete(id); chk.pc.delete(id); } else chk.ticks.add(id); buzz(); renderCheck(); },
+  chkscan: () => scanCheck(),
+  projpdf: id => shareProjPDF(id),
   chkall: () => { chk.miss = false; renderCheck(); },
   chkmiss: () => { chk.miss = true; renderCheck(); },
   chkdone: () => { chk.done = true; renderCheck(); },
